@@ -17,3 +17,6 @@
 
 ## 1.4.0 (2026-12-22)
 - Miller-Schupp n<=7, |w|<=7: primera pasada greedy (547/1197).
+
+## 1.5.0 (2026-12-22)
+- Segunda pasada de Miller-Schupp (2000 nodos) completada.
