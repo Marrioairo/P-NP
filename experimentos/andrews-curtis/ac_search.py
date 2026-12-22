@@ -73,8 +73,10 @@ def neighbors(rels, max_len):
                         yield new, mi + mj + [m] + red
 
 
-def search(start, method="greedy", max_nodes=20000, max_len=24):
-    """Devuelve (movimientos o None, nodos expandidos)."""
+def search(start, method="greedy", max_nodes=20000, max_len=24, score=None):
+    """score(rels) -> prioridad (menor primero); por defecto, el largo total."""
+    score = score or (lambda r: sum(map(len, r)))
+    # Devuelve (movimientos o None, nodos expandidos).
     rels = tuple(reduce_word(r) for r in start)
     prefix = []
     for i in (0, 1):
@@ -85,7 +87,7 @@ def search(start, method="greedy", max_nodes=20000, max_len=24):
     frontier = deque() if method == "bfs" else []
     push = (frontier.append if method == "bfs"
             else lambda item: heapq.heappush(frontier, item))
-    push((sum(map(len, rels)), next(tie), rels, prefix))
+    push((score(rels), next(tie), rels, prefix))
     expanded = 0
     while frontier and expanded < max_nodes:
         _, _, rels, path = (frontier.popleft() if method == "bfs"
@@ -97,7 +99,7 @@ def search(start, method="greedy", max_nodes=20000, max_len=24):
             k = key(new)
             if k not in visited:
                 visited.add(k)
-                item = (sum(map(len, new)), next(tie), new, path + moves)
+                item = (score(new), next(tie), new, path + moves)
                 if is_trivial(new, 2):
                     return item[3], expanded
                 push(item)
