@@ -1,0 +1,37 @@
+{
+  "meta": {"titulo": "Traspaso: proyecto P-NP", "fecha": "2026-12-22", "idioma": "es",
+    "autor": "MAR (Carlos Mario Aguilar Castro) y equipo, con Claude"},
+  "contexto": {
+    "quien": "MAR estudia Ingenieria en Ciberseguridad (TecNM). El equipo investiga programacion cuantica con IA en Origin Pilot (Python 3.9).",
+    "objetivo": "Mostrar a los matematicos del TecNM que el equipo puede abordar problemas abiertos con resultados verificables.",
+    "repositorio": "github.com/Marrioairo/P-NP (publico, rama principal: main)"
+  },
+  "reglas": [
+    "No mezclar otros proyectos ni infraestructura propia en este repositorio.",
+    "No publicar datos personales mas alla de nombre y TecNM.",
+    "Nada se declara resuelto sin pasar por un verificador.",
+    "Distinguir lo verificado de lo que solo esta reclamado en 2026.",
+    "Rama aparte y pull request; fusionar solo si MAR lo pide."
+  ],
+  "hecho": {
+    "catalogo": "problemas-abiertos/: contexto_base.json (96 entradas), problemas_abiertos_v1.json (41 mas y correcciones) y CHANGELOG.md",
+    "andrews_curtis": {
+      "carpeta": "experimentos/andrews-curtis/",
+      "resultado": "611 de 1197 casos Miller-Schupp (n<=7, |w|<=7) resueltos; 586 sin resolver",
+      "piezas": ["ac_verify.py", "ac_search.py (greedy y BFS)", "rust/ (identico a Python, 12x mas rapido)", "lean/AC.lean (verify_sound sin sorry; Lean 4.24.0; 611 validas)"],
+      "negativo": "La busqueda guiada por un modelo simple no mejoro a greedy en 5 particiones (813 contra 812) y tardo 1.9 veces mas.",
+      "limites": "No es un problema abierto resuelto. No prueba ni refuta la conjetura. Las definiciones de Lean requieren revision humana."
+    },
+    "pull_requests": "#1 y #2 fusionados en main"
+  },
+  "siguiente": {
+    "candidato": "Maquinas BB(6) (Busy Beaver), proyecto colaborativo bbchallenge",
+    "primer_paso": "Revisar en wiki.bbchallenge.org el estado actual de las maquinas sin decidir, como se aceptan contribuciones y que formato de prueba piden. No se ha verificado todavia.",
+    "otras_opciones": ["Problemas de Erdos: literatura y formalizacion en Lean", "Estudio QAOA contra Kissat en SAT"]
+  },
+  "pendiente": [
+    "Revisar la frase sobre los maestros en el README publico antes de presentarlo.",
+    "El experimento de Andrews-Curtis no se ha probado con Python 3.9.",
+    "Las entradas de 2026 del catalogo no se han verificado en fuentes primarias."
+  ]
+}
