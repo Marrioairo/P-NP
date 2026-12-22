@@ -35,18 +35,22 @@ def feats(rels):
     return np.concatenate(por_relator)
 
 
+def reducido(rels):
+    for i in (0, 1):
+        rels, _ = cyclic_moves(rels, i)
+    return rels
+
+
 def estados(caso):
     """Estados a lo largo de una solucion, con los pasos 'mul' que faltan."""
     rels = tuple(reduce_word(tuple(r)) for r in caso["relatores"])
     camino = []
-    for i in (0, 1):
-        rels, _ = cyclic_moves(rels, i)
     for m in caso["movimientos"]:
         m = tuple(m)
         if m[0] == "mul":
-            camino.append(rels)
+            camino.append(reducido(rels))
         rels = apply_move(rels, m)
-    camino.append(rels)
+    camino.append(reducido(rels))
     assert is_trivial(rels, 2)
     return [(s, len(camino) - 1 - k) for k, s in enumerate(camino)]
 
