@@ -49,8 +49,22 @@ la vez (AVX-512).
   termine exactamente donde empieza el siguiente, desde A(2, 9) hasta el alto.
 - `resultados.jsonl` tiene una linea por tramo de hasta 5*10^10 visitas.
 
-## Resultado
-PENDIENTE
+## Resultado (22 de diciembre de 2026)
+**La reproduccion coincide.** La cadena de 1598 tramos va sin huecos de A(2, 9)
+al alto:
+
+- visitas hasta el alto: 79,859,656,218,974, en A(279508792558980, 3);
+- pasos desde la cinta en blanco:
+  346,613,804,468,191,894,895,080,818,748,230,768,977,389, **el mismo numero,
+  digito por digito, que publico el otro equipo**.
+
+Tomo unas 4 h 20 min con 4 hilos (Xeon a 2.1 GHz, AVX-512), en parte compartidas
+con otro calculo.
+
+Tambien recompilamos desde cero, sin cache, su prueba en Lean 4.34.0 de que la
+maquina se detiene si y solo si la orbita de (2, 9) llega a un par (a, 3).
+`#print axioms halts_iff_rules` da solo `propext`, `Classical.choice` y
+`Quot.sound`. Esa prueba no incluye el numero de pasos de cada visita.
 
 ## Limites
 - Es un calculo, no una demostracion formal: confia en este programa, el

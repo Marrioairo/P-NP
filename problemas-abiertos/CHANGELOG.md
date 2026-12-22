@@ -35,3 +35,9 @@
 
 ## 1.10.0 (2026-12-22)
 - Verificador de Andrews-Curtis en Lean con demostracion de correccion.
+
+## 1.11.0 (2026-12-22)
+- BB(6), maquina 8084: reproduccion independiente completa; el total de pasos
+  coincide con el publicado por busy-beaver-explorer. No es un descubrimiento.
+- BB(6), maquina 151878 (sin decidir): motor propio y busqueda en curso, sin
+  resultado todavia.
