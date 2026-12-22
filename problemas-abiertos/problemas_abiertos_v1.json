@@ -1,0 +1,473 @@
+{
+  "meta": {
+    "titulo": "Problemas abiertos - complemento",
+    "version": "1.0.0",
+    "fecha_corte": "2026-12-22",
+    "complementa": "JSON de contexto del 2026-12-21",
+    "fuente_estado": {
+      "conocimiento_modelo": "Del conocimiento del modelo (hasta oct 2026); NO verificado en web hoy",
+      "busqueda_web": "Revisado en resultados de busqueda web, en su mayoria fuentes secundarias"
+    },
+    "advertencia": "En oct 2026 OpenAI publico 722 manuscritos con resultados reclamados; verificar cada problema antes de trabajar en el."
+  },
+  "cambios_al_json_original": [
+    {
+      "id": "CC-09",
+      "cambio": "ETH/SETH -> reclamado_2026_en_revision",
+      "detalle": "Preprints reclaman 3-SAT en tiempo 2^o(n)",
+      "url": "https://hexagonmath.org/pdf/2610.00577v1"
+    },
+    {
+      "id": "MAT-04",
+      "cambio": "abc: anuncio de OpenAI (12 dic 2026), sin verificar",
+      "url": "https://en.wikipedia.org/wiki/Alp%C3%B6ge%27s_proof_of_the_Riemann_hypothesis"
+    },
+    {
+      "id": "MAT-07",
+      "cambio": "Jacobiana: contraejemplo anunciado en dimension >= 3; dimension 2 sigue abierta",
+      "url": "https://isa-afp.org/entries/Jacobian_Counterexample.html"
+    },
+    {
+      "id": "MIL-03",
+      "cambio": "Navier-Stokes sin fuerza: prueba anunciada (20 nov), sin confirmar",
+      "url": "https://arxiv.org/pdf/2612.09131"
+    }
+  ],
+  "categorias": [
+    {
+      "categoria": "Teoria de numeros",
+      "problemas": [
+        {
+          "id": "NEW-001",
+          "nombre": "Conjetura de Legendre",
+          "desde": 1808,
+          "enunciado": "Siempre hay un primo entre n^2 y (n+1)^2",
+          "estado": "abierto",
+          "fuente_estado": "conocimiento_modelo",
+          "enfoque": "computacional",
+          "nota": ""
+        },
+        {
+          "id": "NEW-002",
+          "nombre": "Cuarto problema de Landau: primos n^2+1",
+          "desde": 1912,
+          "enunciado": "Infinitos primos de la forma n^2+1",
+          "estado": "abierto",
+          "fuente_estado": "conocimiento_modelo",
+          "enfoque": "computacional",
+          "nota": ""
+        },
+        {
+          "id": "NEW-003",
+          "nombre": "Primos de Mersenne infinitos",
+          "desde": null,
+          "enunciado": "Hay infinitos primos 2^p-1?",
+          "estado": "abierto",
+          "fuente_estado": "conocimiento_modelo",
+          "enfoque": "computacional",
+          "nota": ""
+        },
+        {
+          "id": "NEW-004",
+          "nombre": "Primos de Fermat",
+          "desde": 1640,
+          "enunciado": "Existen mas primos de Fermat ademas de 3,5,17,257,65537?",
+          "estado": "abierto",
+          "fuente_estado": "conocimiento_modelo",
+          "enfoque": "computacional",
+          "nota": ""
+        },
+        {
+          "id": "NEW-005",
+          "nombre": "Problema de Brocard",
+          "desde": 1876,
+          "enunciado": "Soluciones de n!+1=m^2 mas alla de n=4,5,7",
+          "estado": "abierto",
+          "fuente_estado": "conocimiento_modelo",
+          "enfoque": "computacional",
+          "nota": "Ideal para empezar"
+        },
+        {
+          "id": "NEW-006",
+          "nombre": "Conjetura de Singmaster",
+          "desde": 1971,
+          "enunciado": "Cota a las repeticiones de un numero en el triangulo de Pascal",
+          "estado": "abierto",
+          "fuente_estado": "conocimiento_modelo",
+          "enfoque": "computacional",
+          "nota": ""
+        },
+        {
+          "id": "NEW-007",
+          "nombre": "Problema de Lehmer (totient)",
+          "desde": 1932,
+          "enunciado": "Si phi(n) divide a n-1, n es primo?",
+          "estado": "abierto",
+          "fuente_estado": "conocimiento_modelo",
+          "enfoque": "computacional",
+          "nota": ""
+        },
+        {
+          "id": "NEW-008",
+          "nombre": "Conjetura de la medida de Mahler (Lehmer)",
+          "desde": 1933,
+          "enunciado": "Hay una medida de Mahler minima mayor que 1?",
+          "estado": "abierto",
+          "fuente_estado": "conocimiento_modelo",
+          "enfoque": "computacional",
+          "nota": ""
+        },
+        {
+          "id": "NEW-009",
+          "nombre": "Conjetura de Littlewood",
+          "desde": 1930,
+          "enunciado": "liminf n*||na||*||nb|| = 0",
+          "estado": "parcial",
+          "fuente_estado": "conocimiento_modelo",
+          "enfoque": "teorico",
+          "nota": ""
+        },
+        {
+          "id": "NEW-010",
+          "nombre": "Conjetura de Kummer-Vandiver",
+          "desde": 1849,
+          "enunciado": "p no divide el numero de clases del subcampo real ciclotomico",
+          "estado": "abierto",
+          "fuente_estado": "conocimiento_modelo",
+          "enfoque": "teorico",
+          "nota": ""
+        },
+        {
+          "id": "NEW-011",
+          "nombre": "Numeros de Lychrel",
+          "desde": null,
+          "enunciado": "196 llega alguna vez a un palindromo en base 10?",
+          "estado": "abierto",
+          "fuente_estado": "conocimiento_modelo",
+          "enfoque": "computacional",
+          "nota": "Ideal para empezar"
+        }
+      ]
+    },
+    {
+      "categoria": "Combinatoria y grafos",
+      "problemas": [
+        {
+          "id": "NEW-012",
+          "nombre": "Conjetura de conjuntos cerrados bajo union (Frankl)",
+          "desde": 1979,
+          "enunciado": "Algun elemento esta en al menos la mitad de los conjuntos",
+          "estado": "parcial",
+          "fuente_estado": "conocimiento_modelo",
+          "enfoque": "computacional",
+          "nota": "Gilmer 2022 probo una cota constante; revisar anuncios de 2026"
+        },
+        {
+          "id": "NEW-013",
+          "nombre": "Conjetura de reconstruccion",
+          "desde": 1942,
+          "enunciado": "Un grafo se determina por sus subgrafos con un vertice borrado",
+          "estado": "abierto",
+          "fuente_estado": "conocimiento_modelo",
+          "enfoque": "computacional",
+          "nota": ""
+        },
+        {
+          "id": "NEW-014",
+          "nombre": "Conjetura de Hadwiger",
+          "desde": 1943,
+          "enunciado": "Numero cromatico k implica menor K_k",
+          "estado": "reclamado_en_revision",
+          "fuente_estado": "busqueda_web",
+          "enfoque": "teorico",
+          "nota": "OpenAI reclamo un contraejemplo (oct 2026), sin confirmar"
+        },
+        {
+          "id": "NEW-015",
+          "nombre": "Conjetura de Erdos-Hajnal",
+          "desde": 1977,
+          "enunciado": "Grafos sin un subgrafo inducido fijo tienen clique o independiente polinomial",
+          "estado": "parcial",
+          "fuente_estado": "busqueda_web",
+          "enfoque": "teorico",
+          "nota": ""
+        },
+        {
+          "id": "NEW-016",
+          "nombre": "Conjetura de Hadamard",
+          "desde": 1893,
+          "enunciado": "Existe matriz de Hadamard de todo orden multiplo de 4",
+          "estado": "abierto",
+          "fuente_estado": "busqueda_web",
+          "enfoque": "computacional",
+          "nota": "El orden 668 se reporta resuelto en 2026; el caso general sigue abierto"
+        },
+        {
+          "id": "NEW-017",
+          "nombre": "Numero de Ramsey R(5,5)",
+          "desde": 1930,
+          "enunciado": "Valor exacto",
+          "estado": "parcial",
+          "fuente_estado": "conocimiento_modelo",
+          "enfoque": "computacional",
+          "nota": ""
+        },
+        {
+          "id": "NEW-018",
+          "nombre": "Conjetura del girasol",
+          "desde": 1960,
+          "enunciado": "Cota c^k para familias sin girasol",
+          "estado": "parcial",
+          "fuente_estado": "conocimiento_modelo",
+          "enfoque": "teorico",
+          "nota": ""
+        },
+        {
+          "id": "NEW-019",
+          "nombre": "Conjetura de Barnette",
+          "desde": 1969,
+          "enunciado": "Grafos cubicos bipartitos planos 3-conexos son hamiltonianos",
+          "estado": "abierto",
+          "fuente_estado": "conocimiento_modelo",
+          "enfoque": "computacional",
+          "nota": ""
+        },
+        {
+          "id": "NEW-020",
+          "nombre": "Conjetura del arbol grácil",
+          "desde": 1967,
+          "enunciado": "Todo arbol admite etiquetado gracil",
+          "estado": "abierto",
+          "fuente_estado": "conocimiento_modelo",
+          "enfoque": "computacional",
+          "nota": ""
+        },
+        {
+          "id": "NEW-021",
+          "nombre": "Corredor solitario",
+          "desde": 1967,
+          "enunciado": "Cada corredor queda en algun momento a distancia >= 1/n de los demas",
+          "estado": "abierto",
+          "fuente_estado": "conocimiento_modelo",
+          "enfoque": "computacional",
+          "nota": ""
+        },
+        {
+          "id": "NEW-022",
+          "nombre": "Problema del final feliz (Erdos-Szekeres)",
+          "desde": 1935,
+          "enunciado": "Minimo de puntos que fuerza un n-gono convexo: 2^(n-2)+1?",
+          "estado": "parcial",
+          "fuente_estado": "conocimiento_modelo",
+          "enfoque": "computacional",
+          "nota": ""
+        }
+      ]
+    },
+    {
+      "categoria": "Geometria y topologia",
+      "problemas": [
+        {
+          "id": "NEW-023",
+          "nombre": "Poincare suave en dimension 4",
+          "desde": null,
+          "enunciado": "Una 4-esfera homotopica es difeomorfa a S^4?",
+          "estado": "abierto",
+          "fuente_estado": "busqueda_web",
+          "enfoque": "teorico",
+          "nota": "Una fuente menciona una refutacion con IA; sin detalle que la confirme"
+        },
+        {
+          "id": "NEW-024",
+          "nombre": "Conjetura del cuadrado inscrito (Toeplitz)",
+          "desde": 1911,
+          "enunciado": "Toda curva de Jordan contiene un cuadrado",
+          "estado": "parcial",
+          "fuente_estado": "conocimiento_modelo",
+          "enfoque": "teorico",
+          "nota": ""
+        },
+        {
+          "id": "NEW-025",
+          "nombre": "Numero de besos",
+          "desde": 1694,
+          "enunciado": "Valor en dimensiones como 5, 6 y 7",
+          "estado": "parcial",
+          "fuente_estado": "conocimiento_modelo",
+          "enfoque": "computacional",
+          "nota": ""
+        },
+        {
+          "id": "NEW-026",
+          "nombre": "Conjetura de Kakeya (dimension >= 4)",
+          "desde": 1917,
+          "enunciado": "Dimension completa de los conjuntos de Kakeya",
+          "estado": "reclamado_en_revision",
+          "fuente_estado": "busqueda_web",
+          "enfoque": "teorico",
+          "nota": "3D: Wang y Zahl 2025; hay un anuncio general sin verificar"
+        },
+        {
+          "id": "NEW-027",
+          "nombre": "Numero cromatico del plano (Hadwiger-Nelson)",
+          "desde": 1950,
+          "enunciado": "Cuantos colores para que puntos a distancia 1 difieran",
+          "estado": "parcial",
+          "fuente_estado": "conocimiento_modelo",
+          "enfoque": "computacional",
+          "nota": "Acotado entre 5 y 7"
+        },
+        {
+          "id": "NEW-028",
+          "nombre": "Problema del bosque de Bellman",
+          "desde": 1956,
+          "enunciado": "Camino mas corto que garantiza salir de un bosque",
+          "estado": "abierto",
+          "fuente_estado": "conocimiento_modelo",
+          "enfoque": "computacional",
+          "nota": ""
+        }
+      ]
+    },
+    {
+      "categoria": "Algebra y analisis",
+      "problemas": [
+        {
+          "id": "NEW-029",
+          "nombre": "Conjetura jacobiana en dimension 2",
+          "desde": 1939,
+          "enunciado": "Jacobiano constante no nulo implica invertible",
+          "estado": "abierto",
+          "fuente_estado": "busqueda_web",
+          "enfoque": "computacional",
+          "nota": "Para dimension >= 3 se anuncio contraejemplo en jul 2026, verificado en Isabelle"
+        },
+        {
+          "id": "NEW-030",
+          "nombre": "Conjeturas de Kaplansky (idempotentes y divisores de cero)",
+          "desde": 1956,
+          "enunciado": "Anillos de grupo de grupos sin torsion",
+          "estado": "abierto",
+          "fuente_estado": "conocimiento_modelo",
+          "enfoque": "computacional",
+          "nota": "La de unidades fue refutada por Gardam en 2021"
+        },
+        {
+          "id": "NEW-031",
+          "nombre": "Problema inverso de Galois",
+          "desde": 1892,
+          "enunciado": "Todo grupo finito es grupo de Galois sobre Q?",
+          "estado": "parcial",
+          "fuente_estado": "conocimiento_modelo",
+          "enfoque": "teorico",
+          "nota": ""
+        },
+        {
+          "id": "NEW-032",
+          "nombre": "Conjetura de Schanuel",
+          "desde": 1960,
+          "enunciado": "Grado de trascendencia de exponenciales",
+          "estado": "abierto",
+          "fuente_estado": "conocimiento_modelo",
+          "enfoque": "teorico",
+          "nota": ""
+        },
+        {
+          "id": "NEW-033",
+          "nombre": "Conjetura de Andrews-Curtis",
+          "desde": 1965,
+          "enunciado": "Presentaciones balanceadas del grupo trivial se reducen a la trivial",
+          "estado": "abierto",
+          "fuente_estado": "conocimiento_modelo",
+          "enfoque": "computacional",
+          "nota": "Buen terreno para busqueda con IA"
+        },
+        {
+          "id": "NEW-034",
+          "nombre": "Conjetura de Zauner (SIC-POVM)",
+          "desde": 1999,
+          "enunciado": "Existen d^2 vectores equiangulares en C^d para todo d",
+          "estado": "parcial",
+          "fuente_estado": "conocimiento_modelo",
+          "enfoque": "computacional",
+          "nota": "Conecta con computacion cuantica"
+        },
+        {
+          "id": "NEW-035",
+          "nombre": "Irracionalidad de la constante de Euler-Mascheroni",
+          "desde": null,
+          "enunciado": "Gamma es irracional?",
+          "estado": "abierto",
+          "fuente_estado": "conocimiento_modelo",
+          "enfoque": "teorico",
+          "nota": ""
+        }
+      ]
+    },
+    {
+      "categoria": "Computacion teorica",
+      "problemas": [
+        {
+          "id": "NEW-036",
+          "nombre": "Conjetura del rango logaritmico",
+          "desde": 1988,
+          "enunciado": "Complejidad de comunicacion polinomial en el log del rango",
+          "estado": "abierto",
+          "fuente_estado": "conocimiento_modelo",
+          "enfoque": "teorico",
+          "nota": ""
+        },
+        {
+          "id": "NEW-037",
+          "nombre": "Optimalidad dinamica",
+          "desde": 1985,
+          "enunciado": "Los splay trees son O(1)-competitivos?",
+          "estado": "abierto",
+          "fuente_estado": "conocimiento_modelo",
+          "enfoque": "computacional",
+          "nota": ""
+        },
+        {
+          "id": "NEW-038",
+          "nombre": "Conjetura del k-servidor (determinista)",
+          "desde": 1988,
+          "enunciado": "Existe algoritmo k-competitivo?",
+          "estado": "parcial",
+          "fuente_estado": "conocimiento_modelo",
+          "enfoque": "teorico",
+          "nota": ""
+        },
+        {
+          "id": "NEW-039",
+          "nombre": "Juegos de paridad en tiempo polinomial",
+          "desde": null,
+          "enunciado": "Se resuelven en P?",
+          "estado": "parcial",
+          "fuente_estado": "conocimiento_modelo",
+          "enfoque": "computacional",
+          "nota": "Existe algoritmo cuasipolinomial (2017)"
+        },
+        {
+          "id": "NEW-040",
+          "nombre": "Problema de Skolem",
+          "desde": 1934,
+          "enunciado": "Es decidible si una recurrencia lineal llega a cero?",
+          "estado": "parcial",
+          "fuente_estado": "conocimiento_modelo",
+          "enfoque": "teorico",
+          "nota": ""
+        },
+        {
+          "id": "NEW-041",
+          "nombre": "Numero castor ocupado BB(6)",
+          "desde": 1962,
+          "enunciado": "Valor exacto",
+          "estado": "abierto",
+          "fuente_estado": "conocimiento_modelo",
+          "enfoque": "computacional",
+          "nota": "BB(5) se probo en Coq en 2024"
+        }
+      ]
+    }
+  ]
+}
