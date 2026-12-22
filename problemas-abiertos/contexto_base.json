@@ -1,0 +1,847 @@
+{
+  "meta": {
+    "titulo": "Problemas abiertos de ciencia y tecnologia + contexto del chat",
+    "autor": "Equipo del proyecto, con Claude",
+    "fecha_corte": "2026-12-21",
+    "idioma": "es",
+    "uso": "Pegar o adjuntar al iniciar otro chat como contexto base",
+    "leyenda_estado": {
+      "abierto": "Sin solucion aceptada por la comunidad",
+      "reclamado_2026_en_revision": "Hay una prueba anunciada en 2026 (casi siempre generada con IA y formalizada en Lean) que aun no tiene aceptacion general ni dictamen del Clay Institute",
+      "parcial": "Hay avances fuertes, pero el problema completo sigue abierto",
+      "en_disputa": "Hay una prueba publicada que parte de la comunidad no acepta"
+    },
+    "leyenda_relevancia_equipo": {
+      "alta": "Encaja directo con programacion cuantica + IA + ciberseguridad",
+      "media": "Conexion indirecta o como herramienta",
+      "baja": "Cultura general cientifica"
+    },
+    "advertencia": "Los estados cambian rapido en 2026. Verificar en claymath.org y en arXiv antes de citar."
+  },
+  "contexto_chat": {
+    "equipo": "Investigan programacion cuantica con IA en Origin Pilot (Python 3.9).",
+    "pregunta_original": "Si quisieramos resolver P = NP, que pasos seguir y como sabriamos que lo logramos",
+    "conclusiones": [
+      "P vs NP es un problema matematico: se resuelve con una demostracion, no ejecutando codigo ni con benchmarks.",
+      "Sigue abierto a diciembre de 2026.",
+      "La computacion cuantica no lo resuelve: se cree que BQP no contiene a los NP-completos; Grover solo da mejora cuadratica (2^n -> 2^(n/2)).",
+      "Para P = NP: algoritmo polinomial para un NP-completo (ej. SAT), demostrado correcto y polinomial en TODAS las instancias.",
+      "Para P != NP: probar cotas inferiores (complejidad de circuitos, complejidad de pruebas, Geometric Complexity Theory).",
+      "Cualquier prueba debe esquivar tres barreras: relativizacion (Baker-Gill-Solovay 1975), natural proofs (Razborov-Rudich 1994) y algebrizacion (Aaronson-Wigderson 2008)."
+    ],
+    "como_saber_que_se_logro": [
+      "Prueba formalizada en Lean 4 o Coq que compila sin 'sorry' ni axiomas extra (revisar con #print axioms)",
+      "Que los enunciados formales capturen de verdad el problema (revision humana de las definiciones)",
+      "Publicacion en revista arbitrada y aceptacion general; el Clay pide ademas unos 2 anos tras la publicacion",
+      "Senal de alarma: si la prueba no explica como evita las tres barreras, casi seguro tiene error"
+    ],
+    "rol_realista_de_la_ia": "Busqueda de demostraciones y formalizacion en Lean. En 2026 los laboratorios de IA anunciaron pruebas de VP != VNP, Navier-Stokes y Riemann, todas en revision.",
+    "propuestas_para_el_equipo": [
+      "Agente de IA que disena circuitos QAOA para SAT y los compara contra solvers clasicos (MiniSat, Kissat)",
+      "Formalizar en Lean un resultado pequeno de complejidad cuantica",
+      "Estudio de barren plateaus en circuitos variacionales en Origin Pilot",
+      "Benchmark de criptografia post-cuantica (ML-KEM / ML-DSA)"
+    ]
+  },
+  "novedades_2026": [
+    {
+      "fecha": "2026-09-07",
+      "evento": "Buckmaster (NYU) y Alpoge (Anthropic) publican pruebas verificadas en Lean de explosion (blow-up) para ecuaciones de fluidos relacionadas (Euler)"
+    },
+    {
+      "fecha": "2026-09-08",
+      "evento": "OpenAI anuncia prueba de explosion en tiempo finito de Navier-Stokes 3D (con fuerza externa), formalizada en Lean; hay disputa por credito y el Clay la evalua sin prisa"
+    },
+    {
+      "fecha": "2026-11-20",
+      "evento": "Levent Alpoge anuncia prueba de la hipotesis de Riemann verificada formalmente; el Clay emite comunicado el 2026-12-04 y reafirma una revision pausada"
+    },
+    {
+      "fecha": "2026-11-23",
+      "evento": "Anthropic (Claude) y OpenAI publican, con horas de diferencia, pruebas de VP != VNP con Lean; sin revision humana completa; NO resuelve P vs NP"
+    },
+    {
+      "fecha": "2026-12-12",
+      "evento": "OpenAI publica su propia prueba de una version mas amplia de la hipotesis de Riemann"
+    },
+    {
+      "fecha": "2026-12-16",
+      "evento": "OpenAI dice haber probado la conjetura de Beal (no es problema del Milenio, aunque se reporto asi)"
+    },
+    {
+      "fecha": "2026-12-17",
+      "evento": "El Clay lista Navier-Stokes y Riemann como 'Active' (en evaluacion); Poincare sigue siendo el unico resuelto oficialmente"
+    }
+  ],
+  "problemas_abiertos": [
+    {
+      "categoria": "Matematicas - Problemas del Milenio",
+      "problemas": [
+        {
+          "id": "MIL-01",
+          "nombre": "P vs NP",
+          "enunciado": "Si una solucion se verifica rapido, se puede encontrar rapido?",
+          "estado": "abierto",
+          "relevancia_equipo": "alta",
+          "nota": "Base de la criptografia moderna"
+        },
+        {
+          "id": "MIL-02",
+          "nombre": "Hipotesis de Riemann",
+          "enunciado": "Todos los ceros no triviales de zeta tienen parte real 1/2",
+          "estado": "reclamado_2026_en_revision",
+          "relevancia_equipo": "media",
+          "nota": "Distribucion de primos; impacto en criptografia"
+        },
+        {
+          "id": "MIL-03",
+          "nombre": "Navier-Stokes: existencia y suavidad",
+          "enunciado": "Las soluciones 3D de fluidos incompresibles siempre son suaves o pueden explotar?",
+          "estado": "reclamado_2026_en_revision",
+          "relevancia_equipo": "baja"
+        },
+        {
+          "id": "MIL-04",
+          "nombre": "Yang-Mills y la brecha de masa",
+          "enunciado": "Construir rigurosamente la teoria cuantica de Yang-Mills y probar que tiene brecha de masa positiva",
+          "estado": "abierto",
+          "relevancia_equipo": "media",
+          "nota": "Hubo avances asistidos por IA en 2026, sin solucion"
+        },
+        {
+          "id": "MIL-05",
+          "nombre": "Conjetura de Hodge",
+          "enunciado": "Ciertas clases de cohomologia son combinaciones de ciclos algebraicos",
+          "estado": "abierto",
+          "relevancia_equipo": "baja"
+        },
+        {
+          "id": "MIL-06",
+          "nombre": "Conjetura de Birch y Swinnerton-Dyer",
+          "enunciado": "El rango de una curva eliptica se relaciona con su funcion L",
+          "estado": "abierto",
+          "relevancia_equipo": "media",
+          "nota": "Curvas elipticas = criptografia ECC"
+        },
+        {
+          "id": "MIL-07",
+          "nombre": "Conjetura de Poincare",
+          "enunciado": "Caracterizacion de la 3-esfera",
+          "estado": "resuelto (Perelman, 2003)",
+          "relevancia_equipo": "baja",
+          "nota": "Incluido como referencia"
+        }
+      ]
+    },
+    {
+      "categoria": "Matematicas - Otros problemas clasicos",
+      "problemas": [
+        {
+          "id": "MAT-01",
+          "nombre": "Conjetura de Goldbach",
+          "enunciado": "Todo par > 2 es suma de dos primos",
+          "estado": "abierto",
+          "relevancia_equipo": "baja"
+        },
+        {
+          "id": "MAT-02",
+          "nombre": "Primos gemelos",
+          "enunciado": "Hay infinitos pares de primos (p, p+2)",
+          "estado": "parcial",
+          "relevancia_equipo": "baja",
+          "nota": "Probado para separacion <= 246 (Zhang, Maynard, Polymath)"
+        },
+        {
+          "id": "MAT-03",
+          "nombre": "Conjetura de Collatz (3n+1)",
+          "enunciado": "Toda secuencia 3n+1 llega a 1",
+          "estado": "abierto",
+          "relevancia_equipo": "media",
+          "nota": "Buen terreno para experimentos con IA"
+        },
+        {
+          "id": "MAT-04",
+          "nombre": "Conjetura abc",
+          "enunciado": "Cota sobre rad(abc) cuando a+b=c",
+          "estado": "en_disputa",
+          "relevancia_equipo": "baja",
+          "nota": "Prueba de Mochizuki (IUT) no aceptada por gran parte de la comunidad"
+        },
+        {
+          "id": "MAT-05",
+          "nombre": "Numeros perfectos impares",
+          "enunciado": "Existe algun numero perfecto impar?",
+          "estado": "abierto",
+          "relevancia_equipo": "baja"
+        },
+        {
+          "id": "MAT-06",
+          "nombre": "Programa de Langlands (completo)",
+          "enunciado": "Puente entre teoria de numeros y analisis armonico",
+          "estado": "parcial",
+          "relevancia_equipo": "baja",
+          "nota": "Langlands geometrico probado en 2024 (Gaitsgory y otros)"
+        },
+        {
+          "id": "MAT-07",
+          "nombre": "Conjetura jacobiana",
+          "enunciado": "Un polinomio con jacobiano constante no nulo es invertible",
+          "estado": "abierto",
+          "relevancia_equipo": "baja"
+        },
+        {
+          "id": "MAT-08",
+          "nombre": "Problema 16 de Hilbert",
+          "enunciado": "Numero maximo de ciclos limite en campos vectoriales polinomiales",
+          "estado": "abierto",
+          "relevancia_equipo": "baja"
+        },
+        {
+          "id": "MAT-09",
+          "nombre": "Normalidad de pi y e",
+          "enunciado": "Todos los digitos aparecen con la misma frecuencia?",
+          "estado": "abierto",
+          "relevancia_equipo": "media",
+          "nota": "Relacion con generadores pseudoaleatorios"
+        },
+        {
+          "id": "MAT-10",
+          "nombre": "Conjetura de Beal",
+          "enunciado": "A^x + B^y = C^z con x,y,z > 2 implica factor comun",
+          "estado": "reclamado_2026_en_revision",
+          "relevancia_equipo": "baja"
+        },
+        {
+          "id": "MAT-11",
+          "nombre": "Conjetura de Erdos-Straus",
+          "enunciado": "4/n es suma de tres fracciones unitarias para todo n >= 2",
+          "estado": "abierto",
+          "relevancia_equipo": "baja"
+        }
+      ]
+    },
+    {
+      "categoria": "Ciencias de la computacion - Complejidad y algoritmos",
+      "problemas": [
+        {
+          "id": "CC-01",
+          "nombre": "NP vs coNP",
+          "enunciado": "Las tautologias tienen pruebas cortas?",
+          "estado": "abierto",
+          "relevancia_equipo": "alta"
+        },
+        {
+          "id": "CC-02",
+          "nombre": "P vs PSPACE",
+          "enunciado": "Todo lo que se resuelve con memoria polinomial se resuelve en tiempo polinomial?",
+          "estado": "abierto",
+          "relevancia_equipo": "media"
+        },
+        {
+          "id": "CC-03",
+          "nombre": "L vs P",
+          "enunciado": "Memoria logaritmica basta para todo lo polinomial?",
+          "estado": "abierto",
+          "relevancia_equipo": "baja"
+        },
+        {
+          "id": "CC-04",
+          "nombre": "P vs BPP",
+          "enunciado": "La aleatoriedad ayuda a los algoritmos?",
+          "estado": "abierto",
+          "relevancia_equipo": "media",
+          "nota": "Se cree P = BPP"
+        },
+        {
+          "id": "CC-05",
+          "nombre": "VP vs VNP (Valiant 1979)",
+          "enunciado": "Version algebraica de P vs NP: permanente vs determinante",
+          "estado": "reclamado_2026_en_revision",
+          "relevancia_equipo": "alta"
+        },
+        {
+          "id": "CC-06",
+          "nombre": "Factorizacion de enteros en P clasico",
+          "enunciado": "Existe algoritmo clasico polinomial para factorizar?",
+          "estado": "abierto",
+          "relevancia_equipo": "alta",
+          "nota": "Shor la resuelve en BQP; base de RSA"
+        },
+        {
+          "id": "CC-07",
+          "nombre": "Isomorfismo de grafos en P",
+          "enunciado": "Se decide en tiempo polinomial?",
+          "estado": "parcial",
+          "relevancia_equipo": "media",
+          "nota": "Babai: cuasipolinomial (2015)"
+        },
+        {
+          "id": "CC-08",
+          "nombre": "Existencia de funciones de un solo sentido",
+          "enunciado": "Existen funciones faciles de calcular y dificiles de invertir?",
+          "estado": "abierto",
+          "relevancia_equipo": "alta",
+          "nota": "Implica P != NP; base de toda la criptografia"
+        },
+        {
+          "id": "CC-09",
+          "nombre": "ETH / SETH",
+          "enunciado": "SAT requiere tiempo exponencial (2^(cn))?",
+          "estado": "abierto",
+          "relevancia_equipo": "media"
+        },
+        {
+          "id": "CC-10",
+          "nombre": "Unique Games Conjecture",
+          "enunciado": "Dificultad de aproximar ciertos problemas de restricciones",
+          "estado": "parcial",
+          "relevancia_equipo": "baja",
+          "nota": "Version 2-to-2 probada (2018)"
+        },
+        {
+          "id": "CC-11",
+          "nombre": "Exponente de multiplicacion de matrices",
+          "enunciado": "omega = 2?",
+          "estado": "abierto",
+          "relevancia_equipo": "media",
+          "nota": "Cota actual ~2.37; AlphaEvolve-style busca algoritmos con IA"
+        },
+        {
+          "id": "CC-12",
+          "nombre": "Cotas inferiores de circuitos",
+          "enunciado": "Probar que NP requiere circuitos de tamano superpolinomial",
+          "estado": "abierto",
+          "relevancia_equipo": "alta",
+          "nota": "Ruta principal hacia P != NP"
+        }
+      ]
+    },
+    {
+      "categoria": "Computacion cuantica",
+      "problemas": [
+        {
+          "id": "QC-01",
+          "nombre": "BQP vs NP",
+          "enunciado": "Las computadoras cuanticas resuelven NP-completos eficientemente?",
+          "estado": "abierto",
+          "relevancia_equipo": "alta",
+          "nota": "Se cree que no"
+        },
+        {
+          "id": "QC-02",
+          "nombre": "BQP vs P / BPP",
+          "enunciado": "Lo cuantico es realmente mas poderoso que lo clasico?",
+          "estado": "abierto",
+          "relevancia_equipo": "alta",
+          "nota": "Probarlo implicaria P != PSPACE"
+        },
+        {
+          "id": "QC-03",
+          "nombre": "Conjetura PCP cuantica",
+          "enunciado": "Version cuantica del teorema PCP para hamiltonianos locales",
+          "estado": "abierto",
+          "relevancia_equipo": "alta",
+          "nota": "NLTS ya probada (2022) como paso intermedio"
+        },
+        {
+          "id": "QC-04",
+          "nombre": "QMA vs QCMA",
+          "enunciado": "Los testigos cuanticos son mas poderosos que los clasicos?",
+          "estado": "abierto",
+          "relevancia_equipo": "media"
+        },
+        {
+          "id": "QC-05",
+          "nombre": "Ventaja cuantica util",
+          "enunciado": "Demostrar ventaja cuantica en un problema con valor practico, no solo muestreo aleatorio",
+          "estado": "abierto",
+          "relevancia_equipo": "alta"
+        },
+        {
+          "id": "QC-06",
+          "nombre": "Correccion de errores tolerante a fallas a escala",
+          "enunciado": "Miles de qubits logicos con tasa de error suficientemente baja",
+          "estado": "parcial",
+          "relevancia_equipo": "alta",
+          "nota": "Ya se demostro operar bajo el umbral con pocos qubits logicos"
+        },
+        {
+          "id": "QC-07",
+          "nombre": "Rendimiento de QAOA y VQE",
+          "enunciado": "Superan a los mejores algoritmos clasicos en algun regimen util?",
+          "estado": "abierto",
+          "relevancia_equipo": "alta",
+          "nota": "Experimentable en Origin Pilot"
+        },
+        {
+          "id": "QC-08",
+          "nombre": "Barren plateaus",
+          "enunciado": "Como entrenar circuitos variacionales sin que el gradiente desaparezca",
+          "estado": "abierto",
+          "relevancia_equipo": "alta",
+          "nota": "Ademas: circuitos sin plateaus suelen ser simulables clasicamente"
+        },
+        {
+          "id": "QC-09",
+          "nombre": "Ventaja cuantica en aprendizaje automatico",
+          "enunciado": "Existe ventaja real de QML frente a ML clasico con datos reales?",
+          "estado": "abierto",
+          "relevancia_equipo": "alta",
+          "nota": "Muchas propuestas fueron 'descuantizadas' (Tang 2018)"
+        },
+        {
+          "id": "QC-10",
+          "nombre": "Limites de la simulacion clasica",
+          "enunciado": "Donde exactamente termina lo simulable con redes tensoriales?",
+          "estado": "abierto",
+          "relevancia_equipo": "alta"
+        },
+        {
+          "id": "QC-11",
+          "nombre": "Qubit fisico ideal",
+          "enunciado": "Que plataforma escala mejor: superconductores, iones, atomos neutros, fotonica, topologicos?",
+          "estado": "abierto",
+          "relevancia_equipo": "media",
+          "nota": "Qubits topologicos aun sin demostracion concluyente"
+        },
+        {
+          "id": "QC-12",
+          "nombre": "Compiladores y transpilacion optima",
+          "enunciado": "Mapear circuitos a hardware con minimo de compuertas y profundidad",
+          "estado": "abierto",
+          "relevancia_equipo": "alta",
+          "nota": "Problema NP-dificil; buen terreno para IA"
+        }
+      ]
+    },
+    {
+      "categoria": "Inteligencia artificial",
+      "problemas": [
+        {
+          "id": "IA-01",
+          "nombre": "Alineamiento",
+          "enunciado": "Garantizar que sistemas muy capaces persigan los objetivos deseados",
+          "estado": "abierto",
+          "relevancia_equipo": "media"
+        },
+        {
+          "id": "IA-02",
+          "nombre": "Interpretabilidad mecanicista",
+          "enunciado": "Entender que computa internamente una red neuronal",
+          "estado": "parcial",
+          "relevancia_equipo": "media"
+        },
+        {
+          "id": "IA-03",
+          "nombre": "Teoria de la generalizacion en deep learning",
+          "enunciado": "Por que redes sobreparametrizadas generalizan bien?",
+          "estado": "abierto",
+          "relevancia_equipo": "media"
+        },
+        {
+          "id": "IA-04",
+          "nombre": "Alucinaciones y calibracion",
+          "enunciado": "Modelos que sepan lo que no saben",
+          "estado": "abierto",
+          "relevancia_equipo": "alta",
+          "nota": "Clave para un agente que revisa codigo"
+        },
+        {
+          "id": "IA-05",
+          "nombre": "Razonamiento verificable",
+          "enunciado": "Que el razonamiento del modelo sea comprobable paso a paso",
+          "estado": "parcial",
+          "relevancia_equipo": "alta",
+          "nota": "La formalizacion en Lean es la ruta mas solida hoy"
+        },
+        {
+          "id": "IA-06",
+          "nombre": "Aprendizaje continuo",
+          "enunciado": "Aprender tareas nuevas sin olvido catastrofico",
+          "estado": "abierto",
+          "relevancia_equipo": "media"
+        },
+        {
+          "id": "IA-07",
+          "nombre": "Robustez adversarial",
+          "enunciado": "Modelos resistentes a entradas manipuladas",
+          "estado": "abierto",
+          "relevancia_equipo": "alta"
+        },
+        {
+          "id": "IA-08",
+          "nombre": "Eficiencia energetica",
+          "enunciado": "Acercarse a la eficiencia del cerebro (~20 W)",
+          "estado": "abierto",
+          "relevancia_equipo": "media"
+        },
+        {
+          "id": "IA-09",
+          "nombre": "Causalidad",
+          "enunciado": "Pasar de correlaciones a modelos causales",
+          "estado": "abierto",
+          "relevancia_equipo": "media"
+        },
+        {
+          "id": "IA-10",
+          "nombre": "Medicion de inteligencia general",
+          "enunciado": "Definir y medir AGI sin benchmarks saturables",
+          "estado": "abierto",
+          "relevancia_equipo": "baja"
+        }
+      ]
+    },
+    {
+      "categoria": "Ciberseguridad y criptografia",
+      "problemas": [
+        {
+          "id": "SEC-01",
+          "nombre": "Dureza de LWE / reticulos",
+          "enunciado": "Son realmente dificiles para computadoras cuanticas?",
+          "estado": "abierto",
+          "relevancia_equipo": "alta",
+          "nota": "Base de ML-KEM y ML-DSA (estandares NIST 2024)"
+        },
+        {
+          "id": "SEC-02",
+          "nombre": "Ofuscacion indistinguible practica",
+          "enunciado": "iO eficiente con supuestos estandar",
+          "estado": "parcial",
+          "relevancia_equipo": "alta",
+          "nota": "Existe en teoria (Jain-Lin-Sahai 2021), impractica"
+        },
+        {
+          "id": "SEC-03",
+          "nombre": "Cifrado totalmente homomorfico eficiente",
+          "enunciado": "Computar sobre datos cifrados a costo cercano al plano",
+          "estado": "parcial",
+          "relevancia_equipo": "alta"
+        },
+        {
+          "id": "SEC-04",
+          "nombre": "Defensa contra prompt injection",
+          "enunciado": "Separar instrucciones de datos en agentes de IA de forma robusta",
+          "estado": "abierto",
+          "relevancia_equipo": "alta"
+        },
+        {
+          "id": "SEC-05",
+          "nombre": "Verificacion formal a escala",
+          "enunciado": "Probar correccion de software grande (kernels, compiladores, firmware)",
+          "estado": "parcial",
+          "relevancia_equipo": "alta",
+          "nota": "seL4 y CompCert son los referentes"
+        },
+        {
+          "id": "SEC-06",
+          "nombre": "Seguridad de cadena de suministro",
+          "enunciado": "Garantizar integridad de dependencias y builds",
+          "estado": "abierto",
+          "relevancia_equipo": "alta"
+        },
+        {
+          "id": "SEC-07",
+          "nombre": "Generadores de aleatoriedad certificada",
+          "enunciado": "Aleatoriedad verificable, incluida la cuantica certificada",
+          "estado": "parcial",
+          "relevancia_equipo": "alta"
+        },
+        {
+          "id": "SEC-08",
+          "nombre": "Migracion post-cuantica",
+          "enunciado": "Pasar sistemas reales a PQC antes de un ataque 'harvest now, decrypt later'",
+          "estado": "abierto",
+          "relevancia_equipo": "alta"
+        }
+      ]
+    },
+    {
+      "categoria": "Fisica",
+      "problemas": [
+        {
+          "id": "FIS-01",
+          "nombre": "Gravedad cuantica",
+          "enunciado": "Unificar relatividad general y mecanica cuantica",
+          "estado": "abierto",
+          "relevancia_equipo": "baja"
+        },
+        {
+          "id": "FIS-02",
+          "nombre": "Problema de la medicion",
+          "enunciado": "Que pasa realmente al medir un sistema cuantico?",
+          "estado": "abierto",
+          "relevancia_equipo": "media"
+        },
+        {
+          "id": "FIS-03",
+          "nombre": "Materia oscura",
+          "enunciado": "De que esta hecha?",
+          "estado": "abierto",
+          "relevancia_equipo": "baja"
+        },
+        {
+          "id": "FIS-04",
+          "nombre": "Energia oscura y constante cosmologica",
+          "enunciado": "Por que el universo acelera su expansion y por que Lambda es tan pequena?",
+          "estado": "abierto",
+          "relevancia_equipo": "baja"
+        },
+        {
+          "id": "FIS-05",
+          "nombre": "Tension de Hubble",
+          "enunciado": "Por que difieren las mediciones de la tasa de expansion?",
+          "estado": "abierto",
+          "relevancia_equipo": "baja"
+        },
+        {
+          "id": "FIS-06",
+          "nombre": "Asimetria materia-antimateria",
+          "enunciado": "Por que hay mas materia que antimateria?",
+          "estado": "abierto",
+          "relevancia_equipo": "baja"
+        },
+        {
+          "id": "FIS-07",
+          "nombre": "Paradoja de la informacion en agujeros negros",
+          "enunciado": "Se pierde la informacion al evaporarse un agujero negro?",
+          "estado": "parcial",
+          "relevancia_equipo": "media",
+          "nota": "Conecta con codigos de correccion cuanticos (holografia)"
+        },
+        {
+          "id": "FIS-08",
+          "nombre": "Superconductividad a temperatura ambiente",
+          "enunciado": "Material superconductor a presion y temperatura normales",
+          "estado": "abierto",
+          "relevancia_equipo": "media",
+          "nota": "LK-99 (2023) descartado"
+        },
+        {
+          "id": "FIS-09",
+          "nombre": "Masa y jerarquia de neutrinos",
+          "enunciado": "Cual es su masa absoluta y orden?",
+          "estado": "abierto",
+          "relevancia_equipo": "baja"
+        },
+        {
+          "id": "FIS-10",
+          "nombre": "Turbulencia",
+          "enunciado": "Teoria completa del flujo turbulento",
+          "estado": "abierto",
+          "relevancia_equipo": "baja"
+        },
+        {
+          "id": "FIS-11",
+          "nombre": "Fusion nuclear comercial",
+          "enunciado": "Ganancia neta sostenida y economicamente viable",
+          "estado": "parcial",
+          "relevancia_equipo": "baja",
+          "nota": "Ignicion lograda en NIF (2022), lejos de lo comercial"
+        }
+      ]
+    },
+    {
+      "categoria": "Materiales y metamateriales",
+      "problemas": [
+        {
+          "id": "MAT2-01",
+          "nombre": "Metamateriales opticos de baja perdida",
+          "enunciado": "Indice negativo en luz visible sin grandes perdidas",
+          "estado": "abierto",
+          "relevancia_equipo": "media"
+        },
+        {
+          "id": "MAT2-02",
+          "nombre": "Capa de invisibilidad de banda ancha",
+          "enunciado": "Ocultamiento en todo el espectro visible y a escala macroscopica",
+          "estado": "abierto",
+          "relevancia_equipo": "baja"
+        },
+        {
+          "id": "MAT2-03",
+          "nombre": "Diseno inverso con IA",
+          "enunciado": "Generar estructuras con propiedades pedidas de forma confiable",
+          "estado": "parcial",
+          "relevancia_equipo": "alta",
+          "nota": "Cruce directo IA + simulacion; posible uso de VQE para quimica"
+        },
+        {
+          "id": "MAT2-04",
+          "nombre": "Baterias de estado solido",
+          "enunciado": "Alta densidad, seguras y fabricables a escala",
+          "estado": "parcial",
+          "relevancia_equipo": "baja"
+        },
+        {
+          "id": "MAT2-05",
+          "nombre": "Fijacion de nitrogeno eficiente",
+          "enunciado": "Reemplazar Haber-Bosch con catalizadores de baja energia (FeMoco)",
+          "estado": "abierto",
+          "relevancia_equipo": "media",
+          "nota": "Ejemplo clasico de aplicacion de quimica cuantica"
+        }
+      ]
+    },
+    {
+      "categoria": "Biologia, medicina y neurociencia",
+      "problemas": [
+        {
+          "id": "BIO-01",
+          "nombre": "Origen de la vida (abiogenesis)",
+          "enunciado": "Como surgio la vida de la quimica?",
+          "estado": "abierto",
+          "relevancia_equipo": "baja"
+        },
+        {
+          "id": "BIO-02",
+          "nombre": "Conciencia",
+          "enunciado": "Como produce el cerebro la experiencia subjetiva?",
+          "estado": "abierto",
+          "relevancia_equipo": "baja"
+        },
+        {
+          "id": "BIO-03",
+          "nombre": "Dinamica del plegamiento de proteinas",
+          "enunciado": "Estructura ya se predice (AlphaFold); falta dinamica, interacciones y diseno funcional",
+          "estado": "parcial",
+          "relevancia_equipo": "media"
+        },
+        {
+          "id": "BIO-04",
+          "nombre": "Envejecimiento",
+          "enunciado": "Mecanismos y posibilidad de revertirlo",
+          "estado": "abierto",
+          "relevancia_equipo": "baja"
+        },
+        {
+          "id": "BIO-05",
+          "nombre": "Cancer",
+          "enunciado": "Curas generales y deteccion temprana universal",
+          "estado": "abierto",
+          "relevancia_equipo": "baja"
+        },
+        {
+          "id": "BIO-06",
+          "nombre": "Alzheimer",
+          "enunciado": "Causa precisa y tratamiento que detenga el avance",
+          "estado": "abierto",
+          "relevancia_equipo": "baja"
+        },
+        {
+          "id": "BIO-07",
+          "nombre": "Funcion del sueno",
+          "enunciado": "Por que necesitamos dormir?",
+          "estado": "abierto",
+          "relevancia_equipo": "baja"
+        },
+        {
+          "id": "BIO-08",
+          "nombre": "Codigo neuronal y memoria",
+          "enunciado": "Como se codifica y almacena la informacion en el cerebro?",
+          "estado": "abierto",
+          "relevancia_equipo": "media",
+          "nota": "Inspira computacion neuromorfica"
+        }
+      ]
+    },
+    {
+      "categoria": "Espacio y astrofisica",
+      "problemas": [
+        {
+          "id": "ESP-01",
+          "nombre": "Paradoja de Fermi",
+          "enunciado": "Si la vida es probable, donde estan todos?",
+          "estado": "abierto",
+          "relevancia_equipo": "baja"
+        },
+        {
+          "id": "ESP-02",
+          "nombre": "Origen de las rafagas rapidas de radio (FRB)",
+          "enunciado": "Que fenomenos las producen?",
+          "estado": "parcial",
+          "relevancia_equipo": "baja",
+          "nota": "Algunas ligadas a magnetares"
+        },
+        {
+          "id": "ESP-03",
+          "nombre": "Planeta Nueve",
+          "enunciado": "Existe un planeta grande mas alla de Neptuno?",
+          "estado": "abierto",
+          "relevancia_equipo": "baja"
+        },
+        {
+          "id": "ESP-04",
+          "nombre": "Sindrome de Kessler / basura espacial",
+          "enunciado": "Evitar una cascada de colisiones en orbita baja",
+          "estado": "abierto",
+          "relevancia_equipo": "media",
+          "nota": "Optimizacion de trayectorias: candidato para QAOA"
+        },
+        {
+          "id": "ESP-05",
+          "nombre": "Proteccion contra radiacion en viajes largos",
+          "enunciado": "Blindaje ligero para misiones tripuladas a Marte",
+          "estado": "abierto",
+          "relevancia_equipo": "baja"
+        },
+        {
+          "id": "ESP-06",
+          "nombre": "Ciberseguridad satelital",
+          "enunciado": "Proteger enlaces y firmware de satelites y estaciones terrenas",
+          "estado": "abierto",
+          "relevancia_equipo": "alta"
+        },
+        {
+          "id": "ESP-07",
+          "nombre": "Comunicacion cuantica satelital a escala",
+          "enunciado": "QKD global confiable y de bajo costo",
+          "estado": "parcial",
+          "relevancia_equipo": "alta",
+          "nota": "Demostrada por el satelite chino Micius (2017)"
+        }
+      ]
+    },
+    {
+      "categoria": "Ingenieria y tecnologia",
+      "problemas": [
+        {
+          "id": "ING-01",
+          "nombre": "Fin de la ley de Moore",
+          "enunciado": "Como seguir escalando computo tras el limite del silicio",
+          "estado": "abierto",
+          "relevancia_equipo": "media"
+        },
+        {
+          "id": "ING-02",
+          "nombre": "Computacion neuromorfica practica",
+          "enunciado": "Hardware tipo cerebro competitivo para IA general",
+          "estado": "abierto",
+          "relevancia_equipo": "media"
+        },
+        {
+          "id": "ING-03",
+          "nombre": "Almacenamiento de energia a escala de red",
+          "enunciado": "Barato, durable y sin materiales escasos",
+          "estado": "abierto",
+          "relevancia_equipo": "baja"
+        },
+        {
+          "id": "ING-04",
+          "nombre": "Interfaces cerebro-computadora de alto ancho de banda",
+          "enunciado": "No invasivas y seguras",
+          "estado": "abierto",
+          "relevancia_equipo": "baja"
+        },
+        {
+          "id": "ING-05",
+          "nombre": "Software libre de errores a escala",
+          "enunciado": "Generacion de codigo con IA con garantias formales de correccion",
+          "estado": "abierto",
+          "relevancia_equipo": "alta",
+          "nota": "Encaja con el rol de revisor de codigo con IA"
+        }
+      ]
+    }
+  ],
+  "siguiente_paso_sugerido": "Elegir 1 a 3 problemas con relevancia_equipo = 'alta' (ej. QC-07, QC-08, SEC-01) y definir un experimento concreto en Origin Pilot."
+}
