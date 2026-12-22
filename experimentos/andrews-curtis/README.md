@@ -45,3 +45,19 @@ Las soluciones estan en `resultados_linea_base.json` y pasan `ac_verify.py`.
 - Los 182 casos no son todos distintos: hay presentaciones MS equivalentes.
 - BFS y greedy usan presupuestos de nodos distintos; no es una comparacion justa.
 - Siguiente paso: MS hasta n = 7 y |w| = 7, que es el rango del articulo.
+
+## Rango del articulo: MS con n <= 7 y |w| <= 7
+`python3 ms_completo.py` (1197 casos; el articulo usa 1190). Primera pasada,
+greedy con 500 nodos y relatores <= 24: **547 resueltos, 650 sin resolver**.
+
+| n | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
+|---|---|---|---|---|---|---|---|
+| resueltos de 171 | 171 | 139 | 101 | 57 | 37 | 25 | 17 |
+
+El [articulo](https://arxiv.org/pdf/2408.15332) reporta 533 de 1190 con greedy y
+1 millon de nodos. **No es comparable ni es una mejora:** aqui cada nodo prueba
+todas las rotaciones antes de multiplicar (mucho mas trabajo por nodo) y el
+conjunto de casos no es identico. "Sin resolver" solo significa que este metodo,
+con este presupuesto, no encontro solucion.
+
+Archivos: `ms_resueltos.json` (con movimientos), `ms_sin_resolver.json`.

@@ -14,3 +14,6 @@
 
 ## 1.3.0 (2026-12-22)
 - Linea base greedy/BFS para Andrews-Curtis con soluciones verificadas.
+
+## 1.4.0 (2026-12-22)
+- Miller-Schupp n<=7, |w|<=7: primera pasada greedy (547/1197).
