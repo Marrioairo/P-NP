@@ -134,3 +134,12 @@ o datos de entrenamiento.
 A 500 nodos y relatores <= 24 da los mismos movimientos y nodos que Python en
 los 1197 casos, **12x mas rapido** (210 s contra 2432 s sumados por caso, 4 en
 paralelo). Cada solucion se sigue comprobando con `ac_verify.py`.
+
+Con ese motor, 10000 nodos y relatores <= 40 sobre los 612 casos que nada
+habia resuelto (`rust_10000.jsonl`): **26 nuevos**, verificados.
+Total con todos los metodos: **611 resueltos, 586 sin resolver** de 1197.
+
+| n | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
+|---|---|---|---|---|---|---|---|
+| nuevos | 0 | 0 | 0 | 4 | 6 | 14 | 2 |
+| resueltos de 171 | 171 | 139 | 101 | 77 | 57 | 45 | 21 |

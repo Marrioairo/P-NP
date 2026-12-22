@@ -29,3 +29,6 @@
 
 ## 1.8.0 (2026-12-22)
 - Motor greedy en Rust, identico a Python y 12x mas rapido.
+
+## 1.9.0 (2026-12-22)
+- 10000 nodos con el motor en Rust sobre los casos pendientes.
