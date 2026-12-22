@@ -124,3 +124,13 @@ Sumando las 5 particiones: greedy 812, guiada 813; solo guiada 21, solo greedy
 **Este modelo no mejora a greedy.** Las particiones comparten casos entre si,
 asi que no son 5 experimentos independientes. No descarta otros modelos, rasgos
 o datos de entrenamiento.
+
+## Motor en Rust
+`rust/` es una copia fiel de la busqueda greedy de `ac_search.py`.
+
+    cargo build --release --manifest-path rust/Cargo.toml
+    python3 motor_rust.py --comparar
+
+A 500 nodos y relatores <= 24 da los mismos movimientos y nodos que Python en
+los 1197 casos, **12x mas rapido** (210 s contra 2432 s sumados por caso, 4 en
+paralelo). Cada solucion se sigue comprobando con `ac_verify.py`.

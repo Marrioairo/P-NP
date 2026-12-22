@@ -26,3 +26,6 @@
 
 ## 1.7.0 (2026-12-22)
 - Evaluacion en 5 particiones: la busqueda guiada no mejora a greedy.
+
+## 1.8.0 (2026-12-22)
+- Motor greedy en Rust, identico a Python y 12x mas rapido.
