@@ -61,3 +61,9 @@ conjunto de casos no es identico. "Sin resolver" solo significa que este metodo,
 con este presupuesto, no encontro solucion.
 
 Archivos: `ms_resueltos.json` (con movimientos), `ms_sin_resolver.json`.
+
+## Segunda pasada (parcial)
+`python3 ms_pasada2.py` sobre los 650 pendientes, greedy con 2000 nodos y
+relatores <= 40. Se corto por limite de tiempo (2 h) alrededor del caso 550;
+habia 33 soluciones nuevas verificadas en `ms_pasada2.jsonl` (**580/1197** en
+total). Para retomar: `python3 ms_pasada2.py 540`.
