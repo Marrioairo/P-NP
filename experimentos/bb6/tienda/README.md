@@ -12,13 +12,17 @@ B(x, y) es la cinta `1^(2x) F> 1^y`. La maquina se detiene si y solo si la orbit
 de B(1, 0) llega a B(x, 2x+1), el centro exacto. La regla es de la wiki de
 bbchallenge y de
 [busy-beaver-explorer](https://github.com/fractal-geometry-explorer/busy-beaver-explorer)
-(commit `050be45`); esta escrita al inicio de `src/main.rs`. **No la hemos
-comprobado aqui contra la maquina literal**; falta hacerlo.
+(commit `050be45`); esta escrita al inicio de `src/main.rs`. La comprobamos contra
+la maquina literal para x <= 30, y < 75 y en el primer millon de pasos
+(`test_regla.py`). Que valga para todo x, y descansa en el trabajo de ellos.
 
 ## Hasta donde se ha llegado
 - Otro equipo: 6*10^13 reglas con estado publicado y, segun sus reportes
   internos, 2*10^14 (terminado el 14 de diciembre). Sin alto.
-- Nosotros: nada mas alla de eso todavia.
+- Nosotros: en curso. `orbita.txt` empieza en su estado publicado de 6*10^13
+  reglas y tiene una linea "regla x y" cada 2*10^11; `orbita.txt.cerca` anota los
+  casi-altos y el alto, si aparece. El tramo de 0 a 6*10^13 lo recalcularemos
+  aparte, para no depender de ellos.
 
 ## Por que seguir
 Es una heuristica, no una prueba. Los casi-altos aparecen a ritmo constante:
@@ -27,7 +31,7 @@ unos 0.26 altos esperados cada vez que las reglas se multiplican por 10. De
 alturas ya se esperaban unos 4 y no hubo ninguno, asi que puede ser menos.
 
 ## El motor
-36 reglas por paso, con una multiplicacion y tres tablas. `src/main.rs` demuestra
+36 reglas por paso, con una multiplicacion y una tabla. `src/main.rs` demuestra
 por que es exacto y por que no puede saltarse un alto.
 
 | comprobacion | resultado |
@@ -35,8 +39,9 @@ por que es exacto y por que no puede saltarse un alto.
 | bloques al azar y al borde del margen contra la regla paso a paso | iguales |
 | primeras 10^10 reglas contra `tentfast` (otro equipo) | mismo estado y mismos casi-altos |
 | 4*10^9 reglas desde 2*10^13, contra `tentfast` | mismo estado |
-| velocidad, un hilo, maquina compartida | 1.0*10^9 reglas/s; `tentfast`, 0.47*10^9 |
+| velocidad, un hilo, maquina compartida | 1.3*10^9 reglas/s; `tentfast`, 0.47*10^9 |
 
+    python3 -m unittest -v test_regla
     RUSTFLAGS="-C target-cpu=native" cargo test --release
     RUSTFLAGS="-C target-cpu=native" cargo build --release
-    ./target/release/tienda REGLAS CADA [X Y REGLA_INICIAL]
+    ./target/release/tienda orbita.txt 2000000000000000 200000000000   # retoma solo

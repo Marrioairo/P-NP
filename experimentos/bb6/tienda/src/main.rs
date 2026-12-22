@@ -20,53 +20,36 @@
 //! 16*2^K o mas de 0 y de n, la distancia ideal de 4x_k a n es por lo menos
 //! 32 * 2^k, y la real mas de 32*2^k - 24*2^k - 4k >= 4. Luego cada regla del
 //! bloque es la que dicen los digitos y ninguna cae en |d| <= 3: el bloque no
-//! puede saltarse un alto. Si el margen falla se prueba K = 24 y despues regla
+//! puede saltarse un alto. Si el margen falla se prueba K = 27 y despues regla
 //! por regla. Q sale de coma flotante, pero r se calcula en enteros: si Q
 //! estuviera mal, r quedaria fuera de [0, n) y el margen fallaria.
 use std::io::Write;
 
-const T: u32 = 12;
-const K: u32 = 3 * T;
-const K2: u32 = 2 * T;
+const T: u32 = 9;
+const K: u32 = 4 * T;
+const K2: u32 = 3 * T;
 const fn margen(k: u32) -> u64 { 16 << k }
+const M: usize = (1 << T) - 1;
 
-/// Un tramo de T reglas: paridad final, avance de n, y g.
-#[derive(Clone, Copy, Default)]
-struct E { g: i32, dn: i32 }
+/// Efecto de T reglas dadas: si x = ideal + e y n = n0 + m antes, despues
+/// x = ideal' + s*e + a*m + g y n = n0 + m + dn.
+#[derive(Clone, Copy)]
+struct E { g: i16, dn: i16, s: i16, a: i16 }
 
-/// Indice: paridad de n (bit T+1), digito anterior (bit T), T digitos.
-/// La paridad final es (paridad + dn) % 2.
+/// Indice: paridad de n (bit T) y T bits, 1 donde la regla pliega.
 fn tabla() -> Vec<E> {
-    (0..4usize << T).map(|i| {
-        let par = (i >> (T + 1)) as i64;
-        let mut ant = i >> T & 1;
-        // Si el digito anterior es 1, x esta reflejado: aqui solo importan
-        // las constantes, que son las mismas para la palabra ya leida.
-        let (mut g, mut dn) = (0i64, 0i64);
-        for k in (0..T).rev() {
-            let b = i >> k & 1;
-            if b == ant { g = 2 * g + 2; dn += 1; }
-            else if (par + dn) % 2 == 0 { g = dn - 2 * g + 2; dn += 4; }
-            else { g = dn - 2 * g + 3; dn += 3; }
-            ant = b;
-        }
-        E { g: g as i32, dn: dn as i32 }
-    }).collect()
-}
-
-/// Coeficientes de un tramo aplicado a un error e y a un avance m previos:
-/// x' = s*2^T*e + a*m + g. `s` es -1 si cambia la orientacion; `a` es el
-/// numero (con signo) de veces que entra n.
-fn coefs() -> Vec<(i32, i32)> {
     (0..2usize << T).map(|i| {
-        let mut ant = i >> T & 1;
-        let (mut s, mut a) = (1i64 << 0, 0i64);
+        let par = (i >> T) as i16;
+        let (mut g, mut dn, mut s, mut a) = (0i16, 0i16, 1i16, 0i16);
         for k in (0..T).rev() {
-            let b = i >> k & 1;
-            if b == ant { s *= 2; a *= 2; } else { s *= -2; a = 1 - 2 * a; }
-            ant = b;
+            if i >> k & 1 == 0 {
+                (g, s, a, dn) = (2 * g + 2, 2 * s, 2 * a, dn + 1);
+            } else {
+                let imp = (par + dn) % 2;
+                (g, s, a, dn) = (dn - 2 * g + 2 + imp, -2 * s, 1 - 2 * a, dn + 4 - imp);
+            }
         }
-        (s as i32, a as i32)
+        E { g, dn, s, a }
     }).collect()
 }
 
@@ -87,53 +70,56 @@ fn regla(s: St) -> Option<St> {
     })
 }
 
-struct Motor { t: Vec<E>, c: Vec<(i32, i32)> }
+struct Motor { t: Vec<E> }
 
 impl Motor {
-    fn new() -> Self { Motor { t: tabla(), c: coefs() } }
+    fn new() -> Self { Motor { t: tabla() } }
 
-    /// Aplica un bloque de k = 36 o 24 reglas, o None si no hay margen.
-    /// `inv` es 2^k / n, aproximado.
+    /// Aplica un bloque de C = 36 o 27 reglas, o None si no hay margen.
+    /// `inv` es 2^C / n, aproximado.
     #[inline(always)]
     fn bloque<const C: u32>(&self, s: St, inv: f64) -> Option<St> {
-        const M: usize = (1 << T) - 1;
         let q = ((2 * s.x) as i64 as f64 * inv) as i64 as u64;
         let r = ((2 * s.x) << C).wrapping_sub(q.wrapping_mul(s.n));
         if r.wrapping_sub(margen(C)) > s.n - 2 * margen(C) { return None; }
-        let (i1, i2, i3) = if C == K {
-            ((q >> (2 * T)) as usize & M, (q >> T) as usize & (2 * M + 1), q as usize & (2 * M + 1))
-        } else {
-            (0, (q >> T) as usize & M, q as usize & (2 * M + 1))
+        // Bit j de w: la regla con digito j pliega. La paridad de n es 0 tras
+        // plegar y cambia al doblar, asi que en cada punto es la cantidad de
+        // ceros desde el ultimo 1; el bit extra representa la inicial.
+        let w = q ^ (q >> 1) | 1 << (C as u64 + (s.n & 1));
+        let e = |j: u32| {
+            let v = w >> (j * T);
+            let par = (v >> T).trailing_zeros() as usize & 1;
+            // El indice es menor que 2^(T+1), el largo de la tabla.
+            unsafe { *self.t.get_unchecked(par << T | v as usize & M) }
         };
-        let par = (s.n & 1) as i32;
-        let e = |p: i32, i: usize| self.t[(((p & 1) as usize) << (T + 1) | i) & (4 * M + 3)];
-        let e1 = if C == K { e(par, i1) } else { E::default() };
-        let e2 = e(par + e1.dn, i2);
-        let e3 = e(par + e1.dn + e2.dn, i3);
-        let (c2, c3) = (self.c[i2 & (2 * M + 1)], self.c[i3 & (2 * M + 1)]);
-        let m2 = (e1.dn + e2.dn) as i64;
-        let g2 = c2.0 as i64 * e1.g as i64 + c2.1 as i64 * e1.dn as i64 + e2.g as i64;
-        let g3 = c3.0 as i64 * g2 + c3.1 as i64 * m2 + e3.g as i64;
+        // Compone dos tramos seguidos.
+        let une = |p: [i64; 4], q: [i64; 4]| {
+            [q[2] * p[0] + q[3] * p[1] + q[0], p[1] + q[1], p[2] * q[2], q[2] * p[3] + q[3]]
+        };
+        let l = |e: E| [e.g as i64, e.dn as i64, e.s as i64, e.a as i64];
+        let alto = if C == K { une(l(e(3)), l(e(2))) } else { l(e(2)) };
+        let [g, dn, ..] = une(alto, une(l(e(1)), l(e(0))));
         let f = 0u64.wrapping_sub(q & 1);
         let dx = (r ^ f).wrapping_sub(f).wrapping_add(s.n & f); // r, o n - r
-        Some(St { x: (dx >> 1).wrapping_add(g3 as u64), n: s.n + (m2 + e3.dn as i64) as u64 })
+        Some(St { x: (dx >> 1).wrapping_add(g as u64), n: s.n + dn as u64 })
     }
 }
 
-/// Cuenta de llegadas cerca del centro: y impar, x >= 16, |y - (2x+1)| <= 16.
-type Cerca = [u64; 33];
+/// Llegadas cerca del centro: (regla, x, y, d) con y impar, x >= 16 y
+/// |d| <= 16, donde d = y - (2x + 1); d = 0 seria el alto.
+type Cerca = Vec<(u64, u64, u64, i64)>;
 
+#[inline(always)]
 fn anota(s: St, i: u64, cer: &mut Cerca) {
-    let dd = s.n as i64 - 4 * s.x as i64 - 1;
-    if s.n % 2 == 1 && s.x >= 16 && dd.abs() <= 16 {
-        cer[(dd + 16) as usize] += 1;
-        if dd.abs() <= 4 { println!("cerca regla {i} B({}, {}) d {dd}", s.x, s.n - 2 * s.x); }
+    let d = s.n.wrapping_sub(4 * s.x) as i64 - 1;
+    if d.unsigned_abs() <= 16 && s.n % 2 == 1 && s.x >= 16 {
+        cer.push((i, s.x, s.n - 2 * s.x, d));
     }
 }
 
 /// Avanza hasta la regla `fin`. Devuelve true si se detuvo.
 fn correr(m: &Motor, s: &mut St, i: &mut u64, fin: u64, cer: &mut Cerca, sueltas: &mut u64) -> bool {
-    let (e36, e24) = ((1u64 << K) as f64, (1u64 << K2) as f64);
+    let (e36, e27) = ((1u64 << K) as f64, (1u64 << K2) as f64);
     while *i < fin {
         if s.n > 4 * margen(K) {
             // 2^K/n se divide una vez cada 64 bloques y entre tanto se corrige
@@ -151,12 +137,12 @@ fn correr(m: &Motor, s: &mut St, i: &mut u64, fin: u64, cer: &mut Cerca, sueltas
             }
         }
         if s.n > 4 * margen(K2) && *i + K2 as u64 <= fin {
-            if let Some(z) = m.bloque::<K2>(*s, e24 / s.n as f64) {
+            if let Some(z) = m.bloque::<K2>(*s, e27 / s.n as f64) {
                 *s = z; *i += K2 as u64; anota(*s, *i, cer);
                 continue;
             }
         }
-        for _ in 0..T {
+        for _ in 0..12 {
             if *i >= fin { break; }
             *sueltas += 1;
             match regla(*s) {
@@ -168,21 +154,41 @@ fn correr(m: &Motor, s: &mut St, i: &mut u64, fin: u64, cer: &mut Cerca, sueltas
     false
 }
 
+/// tienda REGISTRO FIN CADA [X Y REGLA]
+///
+/// REGISTRO tiene una linea "regla x y" cada CADA reglas; se retoma desde la
+/// ultima. Los casi-altos y el alto se anotan en REGISTRO.cerca.
 fn main() {
-    let v: Vec<u64> = std::env::args().skip(1).map(|a| a.parse().unwrap()).collect();
-    // tienda REGLAS CADA [X Y I]
-    let (fin, cada) = (v[0], v[1]);
-    let (mut s, mut i) = if v.len() > 4 { (St { x: v[2], n: 2 * v[2] + v[3] }, v[4]) } else { (St { x: 1, n: 2 }, 0) };
+    let v: Vec<String> = std::env::args().skip(1).collect();
+    let num = |i: usize| v[i].parse::<u64>().unwrap();
+    let (fin, cada) = (num(1), num(2));
+    let previo = std::fs::read_to_string(&v[0]).unwrap_or_default();
+    let ultima = previo[..previo.rfind('\n').map_or(0, |k| k + 1)].lines().last()
+        .map(|l| l.split(' ').map(|c| c.parse().unwrap()).collect::<Vec<u64>>());
+    let (x, y, mut i) = match ultima {
+        Some(u) => (u[1], u[2], u[0]),
+        None if v.len() > 5 => (num(3), num(4), num(5)),
+        None => (1, 0, 0),
+    };
+    let mut s = St { x, n: 2 * x + y };
+    let abre = |p: &str| std::fs::OpenOptions::new().append(true).create(true).open(p).unwrap();
+    let mut reg = abre(&v[0]);
+    let mut cerca = abre(&format!("{}.cerca", v[0]));
+    if previo.is_empty() { writeln!(reg, "{i} {x} {y}").unwrap(); }
     let m = Motor::new();
-    let (mut cer, mut sue) = ([0; 33], 0);
-    let t = std::time::Instant::now();
     while i < fin {
+        assert!(s.n < 1 << 52, "n deja de ser exacto en f64");
+        let (mut cer, mut sue) = (Vec::new(), 0);
         let meta = ((i / cada + 1) * cada).min(fin);
         let alto = correr(&m, &mut s, &mut i, meta, &mut cer, &mut sue);
         let y = s.n - 2 * s.x;
-        if alto { println!("ALTO en la regla {i} desde B({}, {y})", s.x); return; }
-        println!("regla {i} B({}, {y}) sueltas {sue} {:.1}s cerca {:?}", s.x, t.elapsed().as_secs_f64(), cer);
-        std::io::stdout().flush().unwrap();
+        for (j, x, y, d) in cer { writeln!(cerca, "{j} {x} {y} {d}").unwrap(); }
+        if alto {
+            writeln!(cerca, "ALTO {i} {} {y}", s.x).unwrap();
+            println!("ALTO en la regla {i}, B({}, {y})", s.x);
+            return;
+        }
+        writeln!(reg, "{i} {} {y}", s.x).unwrap();
     }
 }
 
@@ -218,5 +224,5 @@ mod tests {
     #[test]
     fn bloque_36() { probar::<K>() }
     #[test]
-    fn bloque_24() { probar::<K2>() }
+    fn bloque_27() { probar::<K2>() }
 }
