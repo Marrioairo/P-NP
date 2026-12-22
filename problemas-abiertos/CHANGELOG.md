@@ -23,3 +23,6 @@
 
 ## 1.6.0 (2026-12-22)
 - Comparacion de busqueda guiada contra greedy en casos no vistos.
+
+## 1.7.0 (2026-12-22)
+- Evaluacion en 5 particiones: la busqueda guiada no mejora a greedy.

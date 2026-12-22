@@ -77,6 +77,9 @@ Total: **581 resueltos, 616 sin resolver** de 1197.
 soluciones de `ms_pasada2.jsonl`.
 
 ## Busqueda guiada por modelo
+**Ojo: esta primera particion (semilla 0) mostro una ventaja que no se repitio.
+Ver la evaluacion en 5 particiones, mas abajo.**
+
 `python3 guiada.py`: red de una capa que estima los pasos que faltan, entrenada
 con 382 soluciones de casos de entrenamiento (separados por palabra w) y probada
 en 357 casos que no vio. Ambos metodos: 500 nodos, relatores <= 24.
@@ -102,3 +105,22 @@ anteriores no habian resuelto: 2.
 Limites: una sola particion y una sola semilla; los rasgos cuestan mas tiempo por
 nodo (se comparan nodos, no tiempo); el modelo aprende de caminos que encontro
 greedy. Los resultados estan en `guiada_resultados.jsonl`.
+
+## Evaluacion en 5 particiones (conclusion: sin ventaja)
+`python3 cruzada.py cruzada && python3 resumen_cruzada.py`. Semillas 1 a 5,
+500 nodos, relatores <= 24, 4 procesos en la misma maquina.
+
+| particion | casos | greedy | guiada | solo guiada | solo greedy | seg totales greedy | seg totales guiada | seg por resuelto g/guiada |
+|---|---|---|---|---|---|---|---|---|
+| 1 | 357 | 149 | 149 | 3 | 3 | 773 | 1476 | 5.2 / 9.9 |
+| 2 | 357 | 167 | 173 | 7 | 1 | 714 | 1743 | 4.3 / 10.1 |
+| 3 | 357 | 179 | 184 | 7 | 2 | 683 | 1334 | 3.8 / 7.2 |
+| 4 | 357 | 164 | 155 | 0 | 9 | 736 | 1155 | 4.5 / 7.4 |
+| 5 | 357 | 153 | 152 | 4 | 5 | 752 | 1303 | 4.9 / 8.6 |
+
+Sumando las 5 particiones: greedy 812, guiada 813; solo guiada 21, solo greedy
+20. Diferencia media +0.1 puntos (de -2.5 a +1.7). La guiada tardo 1.9 veces mas.
+
+**Este modelo no mejora a greedy.** Las particiones comparten casos entre si,
+asi que no son 5 experimentos independientes. No descarta otros modelos, rasgos
+o datos de entrenamiento.
