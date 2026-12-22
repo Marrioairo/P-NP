@@ -44,4 +44,7 @@ por que es exacto y por que no puede saltarse un alto.
     python3 -m unittest -v test_regla
     RUSTFLAGS="-C target-cpu=native" cargo test --release
     RUSTFLAGS="-C target-cpu=native" cargo build --release
-    ./target/release/tienda orbita.txt 2000000000000000 200000000000   # retoma solo
+    ./guardar.sh restaurar
+    ./target/release/tienda vivo/orbita.txt 2000000000000000 200000000000   # retoma solo
+    ./guardar.sh            # copia los registros de vivo/ para subirlos
+    python3 comprobar.py    # la orbita es una sola cadena desde B(1, 0)
