@@ -4,7 +4,7 @@
 - Catalogo complementario inicial.
 
 ## 1.1.0 (2026-12-22)
-- Se agrega `contexto_base.json` (sin datos personales ni de infraestructura).
+- Se agrega `contexto_base.json` (con nombre y TecNM; sin empresa ni infraestructura).
 
 ## 1.1.1 (2026-12-22)
 - Se restauran el nombre del autor y el TecNM en `contexto_base.json`.

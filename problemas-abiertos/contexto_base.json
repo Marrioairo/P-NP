@@ -1,7 +1,7 @@
 {
   "meta": {
     "titulo": "Problemas abiertos de ciencia y tecnologia + contexto del chat",
-    "autor": "Carlos Mario Aguilar Castro y equipo, con Claude",
+    "autor": "MAR (Carlos Mario Aguilar Castro) y equipo, con Claude",
     "fecha_corte": "2026-12-21",
     "idioma": "es",
     "uso": "Pegar o adjuntar al iniciar otro chat como contexto base",
@@ -19,7 +19,7 @@
     "advertencia": "Los estados cambian rapido en 2026. Verificar en claymath.org y en arXiv antes de citar."
   },
   "contexto_chat": {
-    "equipo": "Investigan programacion cuantica con IA en Origin Pilot (Python 3.9). Carlos Mario Aguilar Castro estudia Ingenieria en Ciberseguridad (TecNM).",
+    "equipo": "Investigan programacion cuantica con IA en Origin Pilot (Python 3.9). MAR estudia Ingenieria en Ciberseguridad (TecNM).",
     "pregunta_original": "Si quisieramos resolver P = NP, que pasos seguir y como sabriamos que lo logramos",
     "conclusiones": [
       "P vs NP es un problema matematico: se resuelve con una demostracion, no ejecutando codigo ni con benchmarks.",
@@ -838,7 +838,7 @@
           "enunciado": "Generacion de codigo con IA con garantias formales de correccion",
           "estado": "abierto",
           "relevancia_equipo": "alta",
-          "nota": "Encaja con el rol de revisor de codigo con IA"
+          "nota": "Encaja con el rol de MAR como revisor de codigo con IA"
         }
       ]
     }
