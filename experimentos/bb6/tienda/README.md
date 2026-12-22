@@ -1,0 +1,42 @@
+# BB(6): busqueda en la maquina 151878
+
+**Que es.** `1RB1RF_0LC0RF_1RD1LC_---0LE_0RC1LF_1RA0LE` esta **sin decidir** al 22
+de diciembre de 2026: esta en la lista de 515 pendientes (linea 447) y no
+encontramos ninguna prueba. Nadie sabe si se detiene.
+
+**Que hay aqui.** Un motor propio que sigue su orbita. **Todavia no aporta un
+resultado**: por ahora solo reproduce tramos ya recorridos por otros.
+
+## La regla
+B(x, y) es la cinta `1^(2x) F> 1^y`. La maquina se detiene si y solo si la orbita
+de B(1, 0) llega a B(x, 2x+1), el centro exacto. La regla es de la wiki de
+bbchallenge y de
+[busy-beaver-explorer](https://github.com/fractal-geometry-explorer/busy-beaver-explorer)
+(commit `050be45`); esta escrita al inicio de `src/main.rs`. **No la hemos
+comprobado aqui contra la maquina literal**; falta hacerlo.
+
+## Hasta donde se ha llegado
+- Otro equipo: 6*10^13 reglas con estado publicado y, segun sus reportes
+  internos, 2*10^14 (terminado el 14 de diciembre). Sin alto.
+- Nosotros: nada mas alla de eso todavia.
+
+## Por que seguir
+Es una heuristica, no una prueba. Los casi-altos aparecen a ritmo constante:
+unos 0.26 altos esperados cada vez que las reglas se multiplican por 10. De
+2*10^14 a 2*10^15 eso da cerca de 23 % de probabilidad. En contra: a estas
+alturas ya se esperaban unos 4 y no hubo ninguno, asi que puede ser menos.
+
+## El motor
+36 reglas por paso, con una multiplicacion y tres tablas. `src/main.rs` demuestra
+por que es exacto y por que no puede saltarse un alto.
+
+| comprobacion | resultado |
+|---|---|
+| bloques al azar y al borde del margen contra la regla paso a paso | iguales |
+| primeras 10^10 reglas contra `tentfast` (otro equipo) | mismo estado y mismos casi-altos |
+| 4*10^9 reglas desde 2*10^13, contra `tentfast` | mismo estado |
+| velocidad, un hilo, maquina compartida | 1.0*10^9 reglas/s; `tentfast`, 0.47*10^9 |
+
+    RUSTFLAGS="-C target-cpu=native" cargo test --release
+    RUSTFLAGS="-C target-cpu=native" cargo build --release
+    ./target/release/tienda REGLAS CADA [X Y REGLA_INICIAL]
