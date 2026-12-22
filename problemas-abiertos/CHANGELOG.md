@@ -11,3 +11,6 @@
 
 ## 1.2.0 (2026-12-22)
 - Carpeta experimentos/andrews-curtis con verificador y plan.
+
+## 1.3.0 (2026-12-22)
+- Linea base greedy/BFS para Andrews-Curtis con soluciones verificadas.

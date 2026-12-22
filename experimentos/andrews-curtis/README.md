@@ -29,3 +29,19 @@ comprueba en milisegundos con `ac_verify.py`. No hay que confiar en nadie.
 - No se declara nada resuelto sin pasar por `ac_verify.py`.
 - Antes de decir que un caso es nuevo, buscarlo en la literatura.
 - El verificador solo cubre movimientos AC; no demuestra ni refuta la conjetura.
+
+## Linea base (2026-12-22)
+`python3 ac_search.py 500 2 5 50` (greedy 500 nodos, BFS 50, relatores <= 24;
+MS con n <= 2 y |w| <= 5, mas AK(2) y AK(3)).
+
+| Metodo | Resueltos | AK(2) | AK(3) |
+|---|---|---|---|
+| greedy | 181/182 | si | no |
+| BFS | 49/182 | no | no |
+
+Las soluciones estan en `resultados_linea_base.json` y pasan `ac_verify.py`.
+
+- **No son resultados nuevos.** Son casos pequenos; sirven para comparar metodos.
+- Los 182 casos no son todos distintos: hay presentaciones MS equivalentes.
+- BFS y greedy usan presupuestos de nodos distintos; no es una comparacion justa.
+- Siguiente paso: MS hasta n = 7 y |w| = 7, que es el rango del articulo.
