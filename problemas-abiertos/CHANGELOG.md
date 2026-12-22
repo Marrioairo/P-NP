@@ -32,3 +32,6 @@
 
 ## 1.9.0 (2026-12-22)
 - 10000 nodos con el motor en Rust sobre los casos pendientes.
+
+## 1.10.0 (2026-12-22)
+- Verificador de Andrews-Curtis en Lean con demostracion de correccion.

@@ -1,0 +1,9 @@
+name = "ac"
+defaultTargets = ["comprobar"]
+
+[[lean_lib]]
+name = "AC"
+
+[[lean_exe]]
+name = "comprobar"
+root = "Main"

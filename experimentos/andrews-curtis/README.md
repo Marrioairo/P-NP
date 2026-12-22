@@ -143,3 +143,21 @@ Total con todos los metodos: **611 resueltos, 586 sin resolver** de 1197.
 |---|---|---|---|---|---|---|---|
 | nuevos | 0 | 0 | 0 | 4 | 6 | 14 | 2 |
 | resueltos de 171 | 171 | 139 | 101 | 77 | 57 | 45 | 21 |
+
+## Verificador demostrado en Lean
+`lean/AC.lean` define la equivalencia AC, programa el verificador y demuestra
+`verify_sound`: si `verify` acepta, existe una cadena de movimientos AC hasta la
+presentacion trivial. Sin `sorry`; axiomas: `propext`, `Quot.sound`.
+
+    cd lean && lake build && cd ..
+    python3 exportar_lean.py | lean/.lake/build/bin/comprobar
+
+Resultado: **611 validas, 0 invalidas**.
+
+Lo que la demostracion **no** cubre, y hay que revisar a mano:
+- Que las definiciones `FreeEq`, `Equiv` y `Trivial` sean las correctas.
+- La lectura del texto (`Main.lean`) y la generacion de los casos MS
+  (`exportar_lean.py`, `ms_completo.py`).
+- Es mas estricto que `ac_verify.py`: exige que los relatores finales sean ya
+  una sola letra.
+- No prueba ni refuta la conjetura de Andrews-Curtis.
