@@ -8,3 +8,6 @@
 
 ## 1.1.1 (2026-12-22)
 - Se restauran el nombre del autor y el TecNM en `contexto_base.json`.
+
+## 1.2.0 (2026-12-22)
+- Carpeta experimentos/andrews-curtis con verificador y plan.
