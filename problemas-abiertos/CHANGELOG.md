@@ -20,3 +20,6 @@
 
 ## 1.5.0 (2026-12-22)
 - Segunda pasada de Miller-Schupp (2000 nodos) completada.
+
+## 1.6.0 (2026-12-22)
+- Comparacion de busqueda guiada contra greedy en casos no vistos.

@@ -75,3 +75,30 @@ Total: **581 resueltos, 616 sin resolver** de 1197.
 
 `ms_sin_resolver.json` es la lista tras la primera pasada; hay que restarle las
 soluciones de `ms_pasada2.jsonl`.
+
+## Busqueda guiada por modelo
+`python3 guiada.py`: red de una capa que estima los pasos que faltan, entrenada
+con 382 soluciones de casos de entrenamiento (separados por palabra w) y probada
+en 357 casos que no vio. Ambos metodos: 500 nodos, relatores <= 24.
+
+| Metodo | Resueltos de 357 |
+|---|---|
+| greedy | 188 |
+| guiada | 197 |
+
+Solo greedy: 1. Solo guiada: 10. Soluciones de casos que las pasadas
+anteriores no habian resuelto: 2.
+
+| n | greedy | guiada | casos |
+|---|---|---|---|
+| 1 | 51 | 51 | 51 |
+| 2 | 45 | 45 | 51 |
+| 3 | 37 | 37 | 51 |
+| 4 | 21 | 28 | 51 |
+| 5 | 15 | 14 | 51 |
+| 6 | 11 | 11 | 51 |
+| 7 | 8 | 11 | 51 |
+
+Limites: una sola particion y una sola semilla; los rasgos cuestan mas tiempo por
+nodo (se comparan nodos, no tiempo); el modelo aprende de caminos que encontro
+greedy. Los resultados estan en `guiada_resultados.jsonl`.
