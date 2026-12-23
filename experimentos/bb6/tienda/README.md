@@ -21,8 +21,10 @@ la maquina literal para x <= 30, y < 75 y en el primer millon de pasos
   internos, 2*10^14 (terminado el 14 de diciembre). Sin alto.
 - Nosotros: en curso. `orbita.txt` empieza en su estado publicado de 6*10^13
   reglas y tiene una linea "regla x y" cada 2*10^11; `orbita.txt.cerca` anota los
-  casi-altos y el alto, si aparece. El tramo de 0 a 6*10^13 lo recalcularemos
-  aparte, para no depender de ellos.
+  casi-altos y el alto, si aparece. El tramo de 0 a 6*10^13 lo recalculamos
+  completo en tres partes (`inicio-*.txt`): sin alto, y cada parte termina en el
+  estado donde empieza la siguiente. La ultima llega al mismo estado que publico
+  el otro equipo, asi que la orbita ya no depende de su calculo.
 
 ## Por que seguir
 Es una heuristica, no una prueba. Los casi-altos aparecen a ritmo constante:
@@ -39,6 +41,7 @@ por que es exacto y por que no puede saltarse un alto.
 | bloques al azar y al borde del margen contra la regla paso a paso | iguales |
 | primeras 10^10 reglas contra `tentfast` (otro equipo) | mismo estado y mismos casi-altos |
 | 4*10^9 reglas desde 2*10^13, contra `tentfast` | mismo estado |
+| 6*10^13 reglas desde `B(1,0)`, contra el estado publicado | mismo estado |
 | velocidad, un hilo, maquina compartida | 1.3*10^9 reglas/s; `tentfast`, 0.47*10^9 |
 
     python3 -m unittest -v test_regla
