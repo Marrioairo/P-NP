@@ -87,6 +87,10 @@ Corrida real (`ventana.c`): 0 eventos `P` en 8*10^9 pasos.
 - Corrida real de la maquina original: 0 eventos `P` en 6*10^9 pasos.
 - Lean recompilado desde las fuentes (commit a2d812c0 de su repositorio), con los enunciados repetidos en `lema111/Auditoria.lean`.
 
+**Busqueda previa (24 dic 2026).** Texto completo de la wiki de bbchallenge (551 paginas) y del foro (84 temas), con las 1440 formas
+equivalentes de la maquina (renombres y espejo): ninguna mencion. En el repositorio fractal-geometry-explorer/busy-beaver-explorer
+(commit 4d282e3f) la maquina sigue abierta y no aparece esta condicion; el metodo si es suyo. No se reviso el Discord de bbchallenge.
+
 **Lo que no cierra: la prueba para todo largo.** Falta demostrar que un paso de frontera lleva L a L. La cabeza entra en la parte pisada con
 llamadas anidadas y lo que devuelve depende de lo profundo de la palabra.
 
