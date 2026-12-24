@@ -5,7 +5,9 @@ de diciembre de 2026: esta en la lista de 515 pendientes (linea 447) y no
 encontramos ninguna prueba. Nadie sabe si se detiene.
 
 **Que hay aqui.** Un motor propio que sigue su orbita. **Todavia no aporta un
-resultado**: por ahora solo reproduce tramos ya recorridos por otros.
+resultado sobre si se detiene**. Lo comprobable hasta ahora: la regla de avance
+rapido esta demostrada en Lean, y la orbita se ha seguido mas alla de las 2*10^14
+reglas que el otro equipo reporta.
 
 ## La regla
 B(x, y) es la cinta `1^(2x) F> 1^y`. La maquina se detiene si y solo si la orbita
@@ -14,12 +16,27 @@ bbchallenge y de
 [busy-beaver-explorer](https://github.com/fractal-geometry-explorer/busy-beaver-explorer)
 (commit `050be45`); esta escrita al inicio de `src/main.rs`. La comprobamos contra
 la maquina literal para x <= 30, y < 75 y en el primer millon de pasos
-(`test_regla.py`). Que valga para todo x, y descansa en el trabajo de ellos.
+(`test_regla.py`).
+
+**Demostrada para todo x, y** en `lean/Regla.lean` (propia, sin dependencias):
+`regla_correcta` y `regla_alto` la ligan a la maquina paso a paso, y
+`se_detiene_iff` dice que la maquina se detiene desde la cinta vacia si y solo si
+la regla, iterada desde (1, 0), llega al alto. Axiomas: solo `propext` y
+`Quot.sound`. En `Tent.lean`, el otro equipo aclara que esa regla no esta ligada
+a la maquina; no sabemos si existe otra demostracion publicada.
+
+La idea: con `G p q r` = `1^p 0 1^q F> 1^r`, B(x, y) es `G 0 (2x) y`, y cada
+vuelta lleva `G p (q+2) (r+2)` a `G (p+4) q r`.
+
+Lo que Lean no cubre: que el motor en Rust aplique bien la regla por bloques. Eso
+descansa en la demostracion escrita en `src/main.rs` y en las comprobaciones de
+abajo.
 
 ## Hasta donde se ha llegado
 - Otro equipo: 6*10^13 reglas con estado publicado y, segun sus reportes
   internos, 2*10^14 (terminado el 14 de diciembre). Sin alto.
-- Nosotros: en curso. `orbita.txt` empieza en su estado publicado de 6*10^13
+- Nosotros: en curso, por encima de 2*10^14 reglas y sin alto (ultima linea de
+  `orbita.txt`). `orbita.txt` empieza en su estado publicado de 6*10^13
   reglas y tiene una linea "regla x y" cada 2*10^11; `orbita.txt.cerca` anota los
   casi-altos y el alto, si aparece. El tramo de 0 a 6*10^13 lo recalculamos
   completo en tres partes (`inicio-*.txt`): sin alto, y cada parte termina en el
@@ -42,9 +59,10 @@ por que es exacto y por que no puede saltarse un alto.
 | primeras 10^10 reglas contra `tentfast` (otro equipo) | mismo estado y mismos casi-altos |
 | 4*10^9 reglas desde 2*10^13, contra `tentfast` | mismo estado |
 | 6*10^13 reglas desde `B(1,0)`, contra el estado publicado | mismo estado |
+| regla de Lean contra la de Python, x < 60, y < 200 | iguales |
 | velocidad, un hilo, maquina compartida | 1.3*10^9 reglas/s; `tentfast`, 0.47*10^9 |
 
-    python3 -m unittest -v test_regla
+    python3 -m unittest -v test_regla test_lean    # test_lean necesita Lean 4.34.0
     RUSTFLAGS="-C target-cpu=native" cargo test --release
     RUSTFLAGS="-C target-cpu=native" cargo build --release
     ./guardar.sh restaurar

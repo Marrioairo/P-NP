@@ -41,3 +41,6 @@
   coincide con el publicado por busy-beaver-explorer. No es un descubrimiento.
 - BB(6), maquina 151878 (sin decidir): motor propio y busqueda en curso, sin
   resultado todavia.
+
+## 1.12.0 (2026-12-24)
+- BB(6) 151878: demostracion en Lean, para todo x, y, de que la regla de avance rapido es la maquina (`experimentos/bb6/tienda/lean/Regla.lean`). No decide si se detiene.
