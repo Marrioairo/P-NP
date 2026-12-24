@@ -59,6 +59,37 @@ items con P vacia. Aqui la regla se completa con el estado de entrada y las long
 
 Mitad izquierda (`mitad_izquierda.py`, exhaustivo hasta 15 celdas): toda cinta que visitada en A acaba en alto contiene `111`.
 
+## Ventana 111 en M (24 dic 2026)
+
+**Demostrado en Lean** (`lean/Ventana111M.lean`; sin `sorry`; axiomas propext, Classical.choice, Quot.sound). El metodo (invariante local que
+conserva cada paso salvo uno) es del `No111.lean` de fractal-geometry-explorer/busy-beaver-explorer, hecho para otra maquina; el invariante de aqui
+se recalculo para la tabla de M y sus archivos se importan, no se copian.
+
+- Solo B0 y D0 pueden dejar una ventana 111 a la derecha de la cabeza (son las que escriben 1 y van a la izquierda).
+- D llega siempre con un 0 recien escrito a su derecha, asi que solo queda B0.
+- `halts_needs_P`: si M se detiene desde blanco, antes pasa por `P`: B lee 0, con 1 1 a su derecha y 1 a su izquierda.
+- `not_halts_of_no_P`: si `P` nunca ocurre, la maquina original no se detiene. Que `P` no ocurra NO esta demostrado.
+
+Comprobacion aparte (`contraP.c`): 814914 cintas al azar que cumplen el invariante, 417073 se detienen, 0 sin pasar por `P`.
+Corrida real (`ventana.c`): 0 eventos `P` en 8*10^9 pasos.
+
+**Calculado, sin demostrar: lema del 111** (una mitad izquierda sin 111, visitada en A, C, D o E, no se detiene). Carpeta `lema111/`.
+
+- `L.txt`: seis automatas pequenos (11 a 17 estados) con las palabras ya pisadas que hay en cada llegada a celda nueva. Se infirieron de datos
+  (`junta_frontera.py`, `infiere_L.py`).
+- `cierreL.cpp`: L es cerrado bajo un paso de frontera para toda palabra de hasta 41 celdas: 35123022 pares, 0 altos, 0 palabras fuera de L.
+  De ahi: ninguna mitad sin 111 de hasta 42 celdas se detiene en una visita (antes: 20 celdas, exhaustivo, CHAT A; 15, aqui).
+- `azarL.cpp`: 8400000 visitas al azar con 42, 80 y 300 celdas: 0 altos, 0 fuera de L.
+
+**Lo que no cierra: la prueba para todo largo.** Falta demostrar que un paso de frontera lleva L a L. La cabeza entra en la parte pisada con
+llamadas anidadas y lo que devuelve depende de lo profundo de la palabra.
+
+- Certificado FAR de un lado: ninguno con 8 clases o menos (exhaustivo); por refinamiento falla hasta 760 (`cegar2.cpp`).
+- Saturacion por resumenes de llamada (`satur6.cpp`, con L fija): no cierra; deja un regreso falso, E lee 1 y sale en D.
+- Refinamiento dirigido por ese camino falso (`lstar.cpp`): 135, 449, 1579, 4721 clases y sigue creciendo. Aqui se paro.
+- El estado en que sale una llamada si parece regular (174 clases con ventana 9); la palabra que devuelve no da un numero finito de clases en
+  estas pruebas. No esta demostrado que no exista un certificado regular.
+
 ## Exploracion
 
 La reduccion `not_halts_of_stage_changes` y la forma de etapa son del repositorio
