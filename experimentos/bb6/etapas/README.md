@@ -81,6 +81,12 @@ Corrida real (`ventana.c`): 0 eventos `P` en 8*10^9 pasos.
   De ahi: ninguna mitad sin 111 de hasta 42 celdas se detiene en una visita (antes: 20 celdas, exhaustivo, CHAT A; 15, aqui).
 - `azarL.cpp`: 8400000 visitas al azar con 42, 80 y 300 celdas: 0 altos, 0 fuera de L.
 
+**Verificacion aparte (24 dic 2026).** Codigo nuevo, con la tabla de la maquina original y sin usar L:
+
+- `lema111/capas.cpp`: exhaustivo por capas hasta 42 celdas, 37032883 casos, 0 altos y 0 eventos `P`. Control con 111 permitido, 12 celdas: 75 altos.
+- Corrida real de la maquina original: 0 eventos `P` en 6*10^9 pasos.
+- Lean recompilado desde las fuentes (commit a2d812c0 de su repositorio), con los enunciados repetidos en `lema111/Auditoria.lean`.
+
 **Lo que no cierra: la prueba para todo largo.** Falta demostrar que un paso de frontera lleva L a L. La cabeza entra en la parte pisada con
 llamadas anidadas y lo que devuelve depende de lo profundo de la palabra.
 
