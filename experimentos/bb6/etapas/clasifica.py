@@ -105,5 +105,5 @@ def analiza(vs,ep,viejo,s,e,r,kind):
     for k,(q,p) in enumerate(its2):
         T.append((ph[k],int(bool(q)),int(bool(p)),int(k==len(its2)-1),''.join(porf.get(k,[]))[:400],''.join(porf.get(k+1,[]))[:400]))
     firma=comp(T)
-    return {'clase':(rama,'abierto' if abierto else 'cerrado','fin x%d'%min(pasa_fin,4)),'tipos':T,'aristas':list(zip(T,T[1:])),'firma':firma,'detalle':{'us':viejo[0][:8],'items':[(len(q),len(p)) for q,p in its2],'fases':ph}}
+    return {'clase':(rama,'abierto' if abierto else 'cerrado','fin x%d'%min(pasa_fin,4)),'tipos':T,'aristas':list(zip(T,T[1:])),'firma':firma,'detalle':{'z':len(viejo[1]),'us':viejo[0][:8],'items':[(len(q),len(p)) for q,p in its2],'fases':ph}}
 if __name__=='__main__': main()
