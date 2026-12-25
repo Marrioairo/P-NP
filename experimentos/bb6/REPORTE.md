@@ -79,10 +79,15 @@ renombrados: M = `1RB0LE_1LC0RE_0RA0LD_1LA1RB_0LC0RF_0LC---`.
   método es del otro equipo, que la usó en otra máquina.
 - *Calculado:* P no aparece en 8*10^9 pasos. Además, una mitad izquierda sin `111`, de hasta 42 celdas, no se detiene en una
   visita (37 millones de casos).
+- *Demostrado (25 dic):* lo que hay justo antes de P. Un paso antes, A lee 0 o D lee 1, con `011` a su derecha; dos pasos
+  antes, C lee 0 con `0011` a su derecha, o C está sobre cuatro unos seguidos. En 2*10^9 pasos ninguno de esos casos aparece,
+  aunque la corrida queda a una celda de P más de 100 millones de veces.
 - *Falta:* demostrar que P nunca ocurre. Los invariantes de memoria fija que probamos no alcanzan, porque la mitad
-  izquierda lleva contadores binarios y olvidan sus cuentas.
+  izquierda lleva contadores binarios y olvidan sus cuentas. Un tercer intento, con ventanas prohibidas de hasta 10+10
+  celdas, falló igual. Como dentro de una etapa ya está demostrado que no se detiene, P solo podría pasar en un cambio de
+  etapa: no es un atajo. **Se cierra este camino.**
 
-Detalle: [carpeta `etapas` en su rama](https://github.com/Marrioairo/P-NP/tree/claude/determined-gauss-22ag57/experimentos/bb6/etapas).
+Detalle: [`evento_p/README.md`](evento_p/README.md) y la [carpeta `etapas` en su rama](https://github.com/Marrioairo/P-NP/tree/claude/determined-gauss-22ag57/experimentos/bb6/etapas).
 
 ## Lo que no funcionó
 - Seguir la 151878 hasta 3.778*10^14 reglas no encontró el alto.
