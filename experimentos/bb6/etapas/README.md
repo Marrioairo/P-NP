@@ -152,3 +152,20 @@ Carpeta `orden3/`: `entradas111.c` y su salida `entradas_8e9.txt` (`./entradas11
   acaba de borrar, asi que lee 0 y no se detiene. La racha se rompe 2 pasos despues del evento en los 9 casos.
 - Lo que no explica: por que llega D ahi en ese momento ni si estos sucesos siguen para siempre. Los intervalos crecen
   (de 5 mil a 7.4*10^9 pasos) y la cabeza no ha entrado nunca a una racha de 4.
+
+## Cierre de la candidata 1 (25 dic 2026)
+
+La maquina 1RB0LD_0LC0RE_1LA0RD_0RB0LF_1RC1LA_0RB--- (id 55410) **sigue sin decidirse**.
+
+- **Demostrado (Lean, sin `sorry`):** toda parada de M pasa antes por el evento P (B leyendo 0 con `11` a la derecha y
+  1 a la izquierda); si P no ocurre nunca, M no se detiene (`not_halts_of_no_P`, `lean/Ventana111M.lean`). Ademas, los
+  eventos de la forma de etapa que se detienen, en 3 maquinas (commit 1fc3106). Nadie aparte de quien lo hizo lo ha revisado: falta un revisor independiente.
+- **Calculado:** lema del 111 (una mitad izquierda sin 111 no se detiene en una visita) hasta 42 celdas, por dos
+  programas independientes; equivalencia de la visita con 7 reglas de reescritura.
+- **Observado:** ningun evento P en 8*10^9 pasos de M y 6*10^9 de la maquina original; 9 entradas a 111, todas
+  inofensivas por el mismo mecanismo.
+- **Falta:** demostrar que P no ocurre. Los invariantes regulares no alcanzan porque la mitad izquierda lleva contadores
+  binarios; haria falta una induccion sobre ellos. Antes de llamar nuevo al resultado de Lean, preguntar en el Discord
+  de bbchallenge (no revisado).
+- **Credito:** el metodo de ventana y la forma de etapa (`MirrorStage`, `No111.lean`) son de fractal-geometry-explorer/
+  busy-beaver-explorer; aqui se importan, no se copian. Trabajo de MAR (TecNM) con ayuda de Claude.
