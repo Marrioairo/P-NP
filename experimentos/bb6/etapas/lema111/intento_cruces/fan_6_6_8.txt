@@ -1,0 +1,12 @@
+vuelta 18 tipo 0 aBdBcF!
+ <- vuelta 18 celda 0 tipo 0 u= cAdEcAaBc | exacta hasta 8 de 9
+    entro a L en vuelta 18 ; venia ya en A sin ensanchar: True
+ <- vuelta 17 celda 0 tipo 0 u= eBcBeFcAcAdEcAe | exacta hasta 8 de 15
+    entro a L en vuelta 17 ; venia ya en A sin ensanchar: True
+ <- vuelta 16 celda 0 tipo 0 u= aBaEaBaBeFcAeBcBa | exacta hasta 8 de 17
+    entro a L en vuelta 16 ; venia ya en A sin ensanchar: True
+ <- vuelta 15 celda 0 tipo 0 u= cAdEcAcAdFcAcAdEcAcAdEcAaBaBaEcAd | exacta hasta 18 de 33
+    entro a L en vuelta 15 ; venia ya en A sin ensanchar: True
+ <- vuelta 14 celda 0 tipo 1 u= eBcBeFcAeBcBeFcAeBcBeFcAeBcBeFcAdEcAdEcAdFcAeBc | exacta hasta 20 de 47
+    entro a L en vuelta 14 ; venia ya en A sin ensanchar: False
+    ENSANCHE: prefijo en A 44 en L previo 32

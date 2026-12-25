@@ -115,3 +115,25 @@ M = `1RB0LE_1LC0RE_0RA0LD_1LA1RB_0LC0RF_0LC---` es `1RB0LD_0LC0RE_1LA0RD_0RB0LF_
 
 Calculado: 0 altos en 27000 cintas con extremo normal (M y otras tres tablas); 153 de 6000 con el extremo 1^4 puesto a mano (M).
 Sin verificar: que una cinta con extremo normal pueda llegar sola a 1^4 y detenerse.
+
+## Intento de demostrar el lema del 111 (25 dic 2026, sin exito)
+
+Carpeta `lema111/intento_cruces/`. Nada de esto es demostracion.
+
+- **Calculado.** Una visita a la mitad izquierda equivale a 7 reglas de reescritura (`reglas.py`): la cabeza en A sobre
+  un 0 salta `10` o `110` de un golpe, y en D o E retrocede sobre `1`, `01` o `11`. Comprobado contra la tabla de M en
+  177,992 casos al azar, sin diferencias. Con esas reglas, `F.py` recorre todas las mitades sin 111 hasta 26 celdas:
+  ninguna se detiene (coincide con lo ya calculado).
+- **Lo que fallo.** Busque un conjunto regular cerrado de secuencias de cruce en cada frontera (`cruces.py`), con
+  ventanas de hasta 12 letras y 12 de historia. Ninguna configuracion cierra: siempre aparece la misma secuencia falsa
+  `aBdBcF` (la frontera recibe B, sale d, recibe B, sale c, recibe F y se detiene). `fantasma.py` la rastrea hasta un
+  ensanchamiento que junta bloques repetidos un numero distinto de veces (`fan_6_6_8.txt`, `fan_6_4_12.txt`).
+  Contar repeticiones modulo 2 no termina (crece sin limite).
+- **Por que (observado).** En las respuestas reales los bloques se repiten 1, 2, 4, 8, 16, 32 veces (`cuentas.txt`):
+  la mitad izquierda lleva contadores binarios y su respuesta depende de cuantas veces exactas se repite cada bloque.
+  Un invariante regular con memoria fija olvida esas cuentas y deja pasar un alto falso. Es la misma razon por la que
+  antes crecian los certificados regulares (135, 449, 1,579, 4,721 clases).
+- **Lo que haria falta.** Una induccion sobre los contadores binarios de la izquierda (no regular), quiza apoyada en
+  las leyes de los contadores binarios que el otro equipo ya demostro en Lean para esta maquina.
+  Un error mio en este intento, ya corregido: una primera version decia "cerrado" porque descartaba el alto de la
+  parte derecha; el control con 111 permitido lo detecto.
