@@ -1,0 +1,68 @@
+evento 1: paso 1390, estado A, racha 3, celda -23 (borde izq -27, der 10; a 4 del borde izq)
+  cinta p-30..p+12: 000000000000000000000000001011[1]101101010001
+  celda p-0 escrita en paso 1327 por A0 (hace 63 pasos)
+  celda p-1 escrita en paso 1026 por A0 (hace 364 pasos)
+  celda p-2 escrita en paso 757 por A0 (hace 633 pasos)
+  siguientes pasos (estado+lectura@celda): A1@-23 E1@-24  la racha en celdas -25..-23 se rompe en el paso 1392 (2 pasos despues)
+ F0@-23 C0@-24 A0@-23 B1@-22 E0@-21 C0@-22 A0@-21 B1@-20 E1@-19 F0@-18
+evento 2: paso 6208, estado A, racha 3, celda -33 (borde izq -44, der 14; a 11 del borde izq)
+  cinta p-30..p+12: 000000000000000000010100101011[1]101010110110
+  celda p-0 escrita en paso 6201 por A0 (hace 7 pasos)
+  celda p-1 escrita en paso 5200 por A0 (hace 1008 pasos)
+  celda p-2 escrita en paso 3747 por A0 (hace 2461 pasos)
+  siguientes pasos (estado+lectura@celda): A1@-33 E1@-34  la racha en celdas -35..-33 se rompe en el paso 6210 (2 pasos despues)
+ F0@-33 C0@-34 A0@-33 B1@-32 E0@-31 C0@-32 A0@-31 B1@-30 E0@-29 C0@-30
+evento 3: paso 42684, estado A, racha 3, celda -69 (borde izq -76, der 22; a 7 del borde izq)
+  cinta p-30..p+12: 000000000000000000000001010011[1]101101101010
+  celda p-0 escrita en paso 42049 por A0 (hace 635 pasos)
+  celda p-1 escrita en paso 38648 por A0 (hace 4036 pasos)
+  celda p-2 escrita en paso 35431 por A0 (hace 7253 pasos)
+  siguientes pasos (estado+lectura@celda): A1@-69 E1@-70  la racha en celdas -71..-69 se rompe en el paso 42686 (2 pasos despues)
+ F0@-69 C0@-70 A0@-69 B1@-68 E0@-67 C0@-68 A0@-67 B1@-66 E1@-65 F0@-64
+evento 4: paso 615470, estado A, racha 3, celda -101 (borde izq -120, der 32; a 19 del borde izq)
+  cinta p-30..p+12: 000000000001010010010010001011[1]101010001011
+  celda p-0 escrita en paso 615463 por A0 (hace 7 pasos)
+  celda p-1 escrita en paso 614522 por A0 (hace 948 pasos)
+  celda p-2 escrita en paso 614401 por A0 (hace 1069 pasos)
+  siguientes pasos (estado+lectura@celda): A1@-101 E1@-102  la racha en celdas -103..-101 se rompe en el paso 615472 (2 pasos despues)
+ F0@-101 C0@-102 A0@-101 B1@-100 E0@-99 C0@-100 A0@-99 B1@-98 E0@-97 C0@-98
+evento 5: paso 948596, estado A, racha 3, celda -45 (borde izq -129, der 34; a 84 del borde izq)
+  cinta p-30..p+12: 010101010010101010101010101011[1]101010001000
+  celda p-0 escrita en paso 948589 por A0 (hace 7 pasos)
+  celda p-1 escrita en paso 948428 por A0 (hace 168 pasos)
+  celda p-2 escrita en paso 948363 por A0 (hace 233 pasos)
+  siguientes pasos (estado+lectura@celda): A1@-45 E1@-46  la racha en celdas -47..-45 se rompe en el paso 948598 (2 pasos despues)
+ F0@-45 C0@-46 A0@-45 B1@-44 E0@-43 C0@-44 A0@-43 B1@-42 E0@-41 C0@-42
+evento 6: paso 72078190, estado A, racha 3, celda -143 (borde izq -168, der 42; a 25 del borde izq)
+  cinta p-30..p+12: 000001010011001001010001010011[1]101010110110
+  celda p-0 escrita en paso 72078183 por A0 (hace 7 pasos)
+  celda p-1 escrita en paso 72076838 por A0 (hace 1352 pasos)
+  celda p-2 escrita en paso 72071589 por A0 (hace 6601 pasos)
+  siguientes pasos (estado+lectura@celda): A1@-143 E1@-144  la racha en celdas -145..-143 se rompe en el paso 72078192 (2 pasos despues)
+ F0@-143 C0@-144 A0@-143 B1@-142 E0@-141 C0@-142 A0@-141 B1@-140 E0@-139 C0@-140
+evento 7: paso 106698057, estado A, racha 3, celda -132 (borde izq -177, der 44; a 45 del borde izq)
+  cinta p-30..p+12: 101101000100100101010101001011[1]101010001000
+  celda p-0 escrita en paso 106698050 por A0 (hace 7 pasos)
+  celda p-1 escrita en paso 106697973 por A0 (hace 84 pasos)
+  celda p-2 escrita en paso 106697836 por A0 (hace 221 pasos)
+  siguientes pasos (estado+lectura@celda): A1@-132 E1@-133  la racha en celdas -134..-132 se rompe en el paso 106698059 (2 pasos despues)
+ F0@-132 C0@-133 A0@-132 B1@-131 E0@-130 C0@-131 A0@-130 B1@-129 E0@-128 C0@-129
+evento 8: paso 212347944, estado A, racha 3, celda -65 (borde izq -186, der 46; a 121 del borde izq)
+  cinta p-30..p+12: 101010101010101001101010101011[1]101010001000
+  celda p-0 escrita en paso 212347937 por A0 (hace 7 pasos)
+  celda p-1 escrita en paso 212347680 por A0 (hace 264 pasos)
+  celda p-2 escrita en paso 212347615 por A0 (hace 329 pasos)
+  siguientes pasos (estado+lectura@celda): A1@-65 E1@-66  la racha en celdas -67..-65 se rompe en el paso 212347946 (2 pasos despues)
+ F0@-65 C0@-66 A0@-65 B1@-64 E0@-63 C0@-64 A0@-63 B1@-62 E0@-61 C0@-62
+evento 9: paso 7665968732, estado A, racha 3, celda -77 (borde izq -207, der 50; a 130 del borde izq)
+  cinta p-30..p+12: 101010101011001010101010101011[1]101010001000
+  celda p-0 escrita en paso 7665968725 por A0 (hace 7 pasos)
+  celda p-1 escrita en paso 7665968420 por A0 (hace 312 pasos)
+  celda p-2 escrita en paso 7665968355 por A0 (hace 377 pasos)
+  siguientes pasos (estado+lectura@celda): A1@-77 E1@-78  la racha en celdas -79..-77 se rompe en el paso 7665968734 (2 pasos despues)
+ F0@-77 C0@-78 A0@-77 B1@-76 E0@-75 C0@-76 A0@-75 B1@-74 E0@-73 C0@-74
+fin: pasos 8000000000, eventos 9, celdas -207 a 50
+
+real	0m34.895s
+user	0m34.885s
+sys	0m0.004s

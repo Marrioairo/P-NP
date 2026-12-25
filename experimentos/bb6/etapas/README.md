@@ -137,3 +137,18 @@ Carpeta `lema111/intento_cruces/`. Nada de esto es demostracion.
   las leyes de los contadores binarios que el otro equipo ya demostro en Lean para esta maquina.
   Un error mio en este intento, ya corregido: una primera version decia "cerrado" porque descartaba el alto de la
   parte derecha; el control con 111 permitido lo detecto.
+
+## Orden 3: las entradas a una racha de 111 en la corrida real (25 dic 2026)
+
+Carpeta `orden3/`: `entradas111.c` y su salida `entradas_8e9.txt` (`./entradas111 8000000000`, 35 s). **Observado**, no demostrado.
+
+- En 8*10^9 pasos desde blanco, la cabeza entra 9 veces, moviendose a la izquierda, sobre tres unos seguidos (lo mismo
+  que conto el CHAT A con `real.c`). Pasos: 1390, 6208, 42684, 615470, 948596, 72078190, 106698057, 212347944, 7665968732.
+  Celdas -23, -33, -69, -101, -45, -143, -132, -65, -77 (todas en la mitad izquierda).
+- Las 9 son el mismo suceso. Llega D leyendo 0 (`1LA`), escribe el cuarto 1 y entra en A sobre el tercero: durante un paso
+  hay `1111` en la cinta (celdas p-2 a p+1, forma `0111[1]1`). Los tres unos de la izquierda los escribio A leyendo 0
+  (`1RB`), en momentos distintos (de 7 a 7,253 pasos antes).
+- Siempre sigue `A1 E1 F0 C0 A0 B1 ...`: A borra su 1, E lee el 1 de su izquierda y pasa a F, y F lee la celda que A
+  acaba de borrar, asi que lee 0 y no se detiene. La racha se rompe 2 pasos despues del evento en los 9 casos.
+- Lo que no explica: por que llega D ahi en ese momento ni si estos sucesos siguen para siempre. Los intervalos crecen
+  (de 5 mil a 7.4*10^9 pasos) y la cabeza no ha entrado nunca a una racha de 4.
