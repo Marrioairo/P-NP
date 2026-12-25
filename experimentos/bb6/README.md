@@ -1,5 +1,7 @@
 # BB(6): reproduccion de la maquina 8084
 
+El resumen de todo el trabajo en BB(6) esta en [`REPORTE.md`](REPORTE.md).
+
 **Que es.** `1RB1LC_1LC1RD_1LA0LB_0RB1RE_1RF0RA_---0RC` es una de las 515
 maquinas de la lista de pendientes de BB(6) del 29 de noviembre de 2026.
 El repositorio
