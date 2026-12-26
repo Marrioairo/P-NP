@@ -61,4 +61,4 @@ solo podría ocurrir durante un cambio de etapa, que es justo la parte abierta (
 Demostrar que P no ocurre cuesta lo mismo que resolver los cambios de etapa. Aquí se cierra este camino.
 
 Crédito: el método de ventana y la forma de etapa son de fractal-geometry-explorer/busy-beaver-explorer; aquí se importan,
-no se copian. Trabajo de MAR (TecNM) con ayuda de Claude. Nadie externo lo ha revisado.
+no se copian. Trabajo de Carlos Mario Aguilar Castro (MAR), estudiante de Ingeniería en Ciberseguridad del TecNM, con ayuda de Claude. Nadie externo lo ha revisado.

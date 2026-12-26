@@ -1,6 +1,6 @@
 # La máquina `1RB0LD_0LC0RE_1LA0RD_0RB0LD_1RC1RF_1RA---`: cota de espacio y corrida larga
 
-MAR y equipo (TecNM), con Claude. 25 de diciembre de 2026.
+Carlos Mario Aguilar Castro (MAR), estudiante de Ingeniería en Ciberseguridad del TecNM, y equipo, con Claude. 25 de diciembre de 2026.
 
 **La máquina sigue sin decidir.** Esto es un avance parcial. El registro cronológico, con intentos fallidos, está en
 `BITACORA.md`.

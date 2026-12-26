@@ -8,7 +8,7 @@ import Reread
 /-!
 # 1RB0LD_0LC0RE_1LA0RD_0RB0LD_1RC1RF_1RA---: el espacio de una cadena que se desborda
 
-Este archivo es nuestro (MAR y equipo, TecNM, con Claude). Se apoya en los archivos del equipo de
+Este archivo es nuestro (Carlos Mario Aguilar Castro, MAR, estudiante de Ingenieria en Ciberseguridad del TecNM, y equipo, con Claude). Se apoya en los archivos del equipo de
 busy-beaver-explorer (commit a2d812c0): `casc`, `ovf`, `capOK` y los lemas de `Room.lean` son suyos.
 
 `Room.lean` demuestra que el desborde de la cadena cabe si la corrida superior tiene `k >= 4 t + 2` digitos,

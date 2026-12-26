@@ -4,7 +4,7 @@
 corregidas por las siguientes: la conjetura "el motor baja el espacio en un factor acotado" es **falsa** en general, y las
 "2 excepciones" de la ley del contador eran cintas mal alineadas. El estado vigente está en `README.md`.
 
-MAR y equipo (TecNM), con Claude. 24 de diciembre de 2026.
+Carlos Mario Aguilar Castro (MAR), estudiante de Ingeniería en Ciberseguridad del TecNM, y equipo, con Claude. 24 de diciembre de 2026.
 
 **La máquina sigue sin decidir.** Esto es un avance parcial.
 

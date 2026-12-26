@@ -1,6 +1,6 @@
 # Reporte: máquinas de Turing sin decidir en BB(6)
 
-MAR y equipo (TecNM), con Claude como asistente de cálculo y programación. 22 al 25 de diciembre de 2026.
+Carlos Mario Aguilar Castro (MAR), estudiante de Ingeniería en Ciberseguridad del TecNM, y equipo, con Claude como asistente de cálculo y programación. 22 al 25 de diciembre de 2026.
 
 ## Resumen
 Trabajamos en máquinas de la lista de casos pendientes de BB(6). **No decidimos ninguna máquina y no resolvimos ningún
