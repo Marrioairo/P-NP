@@ -23,7 +23,13 @@ Dos versiones alteradas a propósito (un paso menos, un dígito cambiado) no com
 
 - **Ya se sabía (14 dic, otro equipo)** para 0RA_0LB---: 49 de 32,000 cadenas al azar se detienen. Calculado, no demostrado.
 - **No lo encontramos reportado** para las otras tres, en su repositorio (commit a2d812c0) ni en la wiki de bbchallenge.
-  No se revisó el foro ni Discord.
+- **Foro de bbchallenge, revisado el 26 dic 2026** (`foro/`): los 84 temas y sus 428 mensajes; el último es del
+  16 sep 2026. Ninguna de las cuatro máquinas aparece en ninguna de sus 1440 formas (renombres y espejo), ni sus ids
+  (60779, 61234, 66280, 9169), ni "two-word sweeper", "F02" o "G11". En la wiki, la búsqueda de los ids, de las
+  cuatro tablas (ya en forma normal) y de "two-word sweeper" da 0 resultados; la misma búsqueda sí encuentra la
+  tabla de Antihydra, como control.
+- **No revisado: Discord.** No se puede leer desde aquí. Como el foro no tiene mensajes desde septiembre, es probable
+  que la conversación reciente esté ahí, así que "no lo encontramos" no significa "es nuevo".
 - Su tabla pone el lema de las nueve máquinas en clase S ("perturbed runs of the lemma's own model never fail"). Esa medición
   se hizo en 0RE_1LE--- cambiando solo dígitos izquierdos, y ellos avisan que faltan las palabras cortas o vacías y que las otras ocho
   descansan en compartir la ley. Para estas cuatro, una prueba que valga para cualquier evento es imposible: tiene que usar
