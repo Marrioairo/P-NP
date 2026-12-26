@@ -197,3 +197,26 @@ avanza 2 celdas por desborde y quedo en -193,850); el otro equipo publico 2,354.
 el salto 50, su cuarto nunca bajo de 0.975 (en bits) del umbral anterior. Transitorio mas largo: 27,113,321 pasos.
 Tramo de 2s mas largo en el contador: 9. (Los "saltos" incluyen ~3% de relecturas que no son desbordes.)
 En la cinta final (desborde 96,925): tope 103,673, 437 bloques = 1.40*raiz(k), un solo punto, algo arriba de la media 1.17 medida hasta 20,000: el exponente exacto queda por confirmar; lo lineal (+0.05 por desborde, ~4,800) queda descartado. Margen k-4t-2 = 101,923.
+
+## El extremo del motor, y cierre (26 dic 2026)
+
+**Situacion del otro equipo** (leido en su commit a2d812c0, 24 dic): les falta (1) su potencial Phi = k + 2f para las
+formas de cadena que `FarEnd.lean` no cubre (cubre 413 de 464 desbordes), (2) una cota de los bloques que agrega el
+extremo del motor en cada epoca, y (3) cuantas llamadas recibe la corrida superior durante el transitorio. Sobre el
+extremo del motor escriben que no tienen regla: depende de las cifras del contador derecho junto al motor.
+
+**Lo nuestro frente a eso.** `espacio_monotono` ya da, a nivel de cadena, que el espacio no baja de un desborde al
+siguiente para toda cadena y los dos desenlaces (absorbido o roto hasta el motor). En la cinta solo esta el caso
+absorbido (`ciclo_lleno`). Lo unico que falta es lo mismo que les falta a ellos: el transitorio del motor despues de un
+desborde roto (420 de sus 464), que escribe filas nuevas en el extremo de la cadena.
+
+**Medido** (`salto/salto_vuelca.cpp` con `VOL0`, `motor/par.py`, `motor/come.py`; desbordes 20 a 398, 379 pares):
+- 160 veces el motor avanza un numero entero de palabras del contador derecho ("se las come") y al resto le suma
+  0 (96), 1 (63) o 2 (1), comparado hasta 12 cifras;
+- 107 avances no coinciden con palabras enteras, 94 veces el motor retrocede, 18 con un bloque `1010` muy cerca.
+Calculado, no demostrado; muestra pequena. El modo `prueba` del saltador sigue pasando (171 saltos al azar iguales).
+
+**Cierre.** Cuanto espacio se pierde por epoca depende de las cifras del contador derecho (cada 2 que el motor se come
+se vuelve un bloque y quita unos 1.6 bits): el mismo problema de tipo Collatz que freno acotar el tramo de doses y la
+ventana fija. Tercera vez por la misma razon, asi que se cierra la candidata 2 como avance parcial (decision de MAR,
+26 dic). Para retomarla haria falta la regla del motor: pasar a Lean al menos el caso en que se come palabras enteras.

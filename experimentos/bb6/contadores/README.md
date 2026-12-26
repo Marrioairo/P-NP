@@ -61,6 +61,15 @@ Aun así confía en el programa, el compilador y el procesador.
 2. Demostrar que los bloques nunca lo alcanzan.
 3. Acotar el transitorio del motor después de cada desborde.
 
+Las tres se reducen a una pieza: qué filas escribe el motor en la cadena después de un desborde que llega hasta él.
+`espacio_monotono` ya cubre todo lo demás a nivel de cadena. Esa pieza depende de las cifras del contador derecho.
+
+## Cierre (26 de diciembre de 2026)
+Se cierra como avance parcial. Medido en los desbordes 20 a 398 (`motor/`): en 160 de 379 el motor se come un número
+entero de palabras del contador derecho y al resto le suma 0, 1 o 2; los demás no siguen una regla tan simple. Cuánto
+espacio se pierde depende de esas cifras, un problema de tipo Collatz con el que ya se toparon dos intentos anteriores.
+Detalle en `BITACORA.md`. Para retomarla habría que pasar a Lean la regla del motor.
+
 ## Comprobar
 ```bash
 LEAN_CACHE=off holdouts/1RB0LD_0LC0RE_1LA0RD_0RB0LD_1RC1RF_1RA---/lean/check.sh   # en el repositorio del otro equipo

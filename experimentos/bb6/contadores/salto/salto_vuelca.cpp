@@ -1,3 +1,4 @@
+// VOL=archivo vuelca la cinta antes de cada desborde; VOL0=archivo, la cinta al asentarse (justo antes del salto).
 // Saltador para 1RB0LD_0LC0RE_1LA0RD_0RB0LD_1RC1RF_1RA---
 // Fuera del transitorio salta con el teorema `counting` (Engine.lean, otro equipo); lo demas, celda por celda.
 // Cadena (del motor hacia la izquierda): 1000=0 1010=1 (pasa (b+n)/2), 110 (pasa 3n), 1110 (n>=1: pasa 2+(n-1)/2 y queda digito (n-1)%2).
@@ -88,7 +89,8 @@ int main(int ac,char**av){ T=(uint8_t*)calloc(CAP,1);p3[0]=1;for(int i=1;i<=40;i
   lo=hi=h=CAP/2;q=0;long saltos=0,st=0,prox=0,ult=0,ov=0,lomin=lo;unsigned long long tot=0;double digs=0;long maxtr=0,minesp=1e9,p2=0,p2l=0,mincomp=0;
   long ovs=0;
   for(;;){
-    if(q==2&&st>=prox&&!T[h]&&T[h+1]&&!T[h+2]&&T[h-1]){long N=salta();prox=st+escan/2+50;
+    if(q==2&&st>=prox&&!T[h]&&T[h+1]&&!T[h+2]&&T[h-1]){vector<uint8_t> pre(T+lo,T+hi+1);long plo=lo,ph=h;long N=salta();
+      if(N&&getenv("VOL0")){FILE*f=fopen(getenv("VOL0"),"a");fprintf(f,"%ld %ld %ld ",plo-CAP/2,ph-CAP/2,st);for(auto c:pre)fputc(48+c,f);fputc(10,f);fclose(f);}prox=st+escan/2+50;
       if(N){saltos++;tot+=st-ult;if(st-ult>maxtr)maxtr=st-ult;
         if(!completo)mincomp++;
         if(completo){ovs++;long b=bits(ultU);if(ovs%cada==0){printf("salto-completo %ld saltos %ld bits_umbral %ld ~10^%.0f transitorio %ld max %ld celdas %ld incompletos %ld P2 %ld largos %ld pasos_directos %llu\n",ovs,saltos,b,b*0.30103,st-ult,maxtr,hi-lo+1,mincomp,p2,p2l,tot);fflush(stdout);}

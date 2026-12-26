@@ -58,7 +58,8 @@ desborda.
   llena y se relee, esa cantidad no baja. La condición que se usaba, k ≥ 4t + 2, se reduce a k ≥ 2t.
 - *Calculado:* 96,925 desbordes, al menos ~10^58,145 pasos, sin alto. El otro equipo publicó 2,354 desbordes.
 - *Falta:* acotar lo que ocurre entre un desborde y el siguiente. Ahí aparece un problema del tipo de Collatz que no
-  supimos resolver.
+  supimos resolver. Todo se reduce a qué filas escribe el motor en la cadena tras cada desborde, y eso depende de las
+  cifras del contador derecho. **Cerrada el 26 de diciembre como avance parcial.**
 
 Detalle: [`contadores/README.md`](contadores/README.md).
 
