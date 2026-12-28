@@ -19,7 +19,8 @@ conocemos y una reproducción independiente. Todo se puede volver a ejecutar.
 Una máquina de Turing de 6 estados y 2 símbolos es una tabla de 12 instrucciones. **BB(6)** es el mayor número de pasos que
 puede dar una de ellas, empezando con la cinta vacía, antes de detenerse. Para conocerlo hay que decidir, para cada
 máquina, si se detiene. La lista del 29 de noviembre de 2026 del proyecto colaborativo
-[bbchallenge](https://bbchallenge.org) tenía 515 máquinas pendientes. No existe un método general: es el problema
+[bbchallenge](https://bbchallenge.org) tenía 515 máquinas pendientes; la del 25 de diciembre tiene 465, y las ocho
+máquinas de este reporte siguen en ella (comparadas en todas sus formas equivalentes). No existe un método general: es el problema
 de la parada. Cada máquina que falta suele esconder un problema de aritmética, a veces parecido al de Collatz.
 
 En la notación de las tablas, `1RB` significa: escribe 1, muévete a la derecha y pasa al estado B. `---` es el alto.

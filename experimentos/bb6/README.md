@@ -3,7 +3,7 @@
 El resumen de todo el trabajo en BB(6) esta en [`REPORTE.md`](REPORTE.md).
 
 **Que es.** `1RB1LC_1LC1RD_1LA0LB_0RB1RE_1RF0RA_---0RC` es una de las 515
-maquinas de la lista de pendientes de BB(6) del 29 de noviembre de 2026.
+maquinas de la lista de pendientes de BB(6) del 29 de noviembre de 2026, y sigue en la del 25 de diciembre (465).
 El repositorio
 [busy-beaver-explorer](https://github.com/fractal-geometry-explorer/busy-beaver-explorer)
 (commit `050be45`) calculo que **se detiene** tras unos 3.47*10^41 pasos. Su
