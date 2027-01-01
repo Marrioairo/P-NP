@@ -3,12 +3,14 @@
 El resumen de todo el trabajo en BB(6) esta en [`REPORTE.md`](REPORTE.md).
 
 **Que es.** `1RB1LC_1LC1RD_1LA0LB_0RB1RE_1RF0RA_---0RC` es una de las 515
-maquinas de la lista de pendientes de BB(6) del 29 de noviembre de 2026, y sigue en la del 25 de diciembre (465).
+maquinas de la lista de pendientes de BB(6) del 29 de noviembre de 2026, y seguia en la del 25 de diciembre (465).
+Ya no esta en la del 31 de diciembre (436): su alto quedo demostrado.
 El repositorio
 [busy-beaver-explorer](https://github.com/fractal-geometry-explorer/busy-beaver-explorer)
 (commit `050be45`) calculo que **se detiene** tras unos 3.47*10^41 pasos. Su
 prueba en Coq, [busycoq PR 120](https://github.com/ccz181078/busycoq/pull/120),
-no estaba fusionada el 22 de diciembre de 2026.
+no estaba fusionada el 22 de diciembre de 2026; se acepto el 30 de diciembre
+como [PR 163](https://github.com/ccz181078/busycoq/pull/163).
 
 **Que aportamos.** Una reproduccion independiente, con un motor propio.
 **No es un descubrimiento nuestro** ni decide BB(6).

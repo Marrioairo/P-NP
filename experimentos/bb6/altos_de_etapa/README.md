@@ -22,7 +22,9 @@ Dos versiones alteradas a propósito (un paso menos, un dígito cambiado) no com
 ## Qué aporta y qué ya se sabía
 
 - **Ya se sabía (14 dic, otro equipo)** para 0RA_0LB---: 49 de 32,000 cadenas al azar se detienen. Calculado, no demostrado.
-- **No lo encontramos reportado** para las otras tres, en su repositorio (commit a2d812c0) ni en la wiki de bbchallenge.
+- **25 dic, otro equipo**, para 0RA_0LE--- y 0RA_0LB---: cintas concretas que se detienen (288 y 294 pasos) y conteos al azar
+  (162 y 168 de 40,000). Calculado, no demostrado (`py/layout_halts.py`, su commit `c6062750`).
+- **No lo encontramos reportado** hasta el 24 de diciembre para las otras tres, en su repositorio (commit a2d812c0) ni en la wiki de bbchallenge.
 - **Foro de bbchallenge, revisado el 26 dic 2026** (`foro/`): los 84 temas y sus 428 mensajes; el último es del
   16 sep 2026. Ninguna de las cuatro máquinas aparece en ninguna de sus 1440 formas (renombres y espejo), ni sus ids
   (60779, 61234, 66280, 9169), ni "two-word sweeper", "F02" o "G11". En la wiki, la búsqueda de los ids, de las

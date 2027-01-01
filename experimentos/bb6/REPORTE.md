@@ -1,6 +1,7 @@
 # Reporte: máquinas de Turing sin decidir en BB(6)
 
-Carlos Mario Aguilar Castro (MAR), estudiante de Ingeniería en Ciberseguridad del TecNM, y equipo, con Claude como asistente de cálculo y programación. 22 al 25 de diciembre de 2026.
+Carlos Mario Aguilar Castro (MAR), estudiante de Ingeniería en Ciberseguridad del TecNM, y equipo, con Claude como asistente de cálculo y programación. 22 al 26 de diciembre de 2026;
+actualizado el 1 de enero de 2027 con lo que publicaron otros.
 
 ## Resumen
 Trabajamos en máquinas de la lista de casos pendientes de BB(6). **No decidimos ninguna máquina y no resolvimos ningún
@@ -9,7 +10,7 @@ conocemos y una reproducción independiente. Todo se puede volver a ejecutar.
 
 | Trabajo | Qué logramos | Tipo de evidencia |
 |---|---|---|
-| 8084 | Reproducimos por completo un alto publicado por otro equipo: 3.47*10^41 pasos, igual dígito por dígito | Cálculo |
+| 8084 | Reproducimos por completo un alto publicado por otro equipo: 3.47*10^41 pasos, igual dígito por dígito. Ya verificado en busycoq | Cálculo |
 | 151878 | Regla de avance demostrada para todo tamaño; órbita seguida hasta 3.778*10^14 reglas, sin alto | Lean y cálculo |
 | Contadores | Cota de espacio que mejora una condición anterior (k ≥ 2t en vez de k ≥ 4t + 2); 96,925 desbordes sin alto | Lean y cálculo |
 | Etapas | En cuatro máquinas, una propiedad que se quería usar para demostrar que no paran es falsa en general | Lean |
@@ -19,9 +20,11 @@ conocemos y una reproducción independiente. Todo se puede volver a ejecutar.
 Una máquina de Turing de 6 estados y 2 símbolos es una tabla de 12 instrucciones. **BB(6)** es el mayor número de pasos que
 puede dar una de ellas, empezando con la cinta vacía, antes de detenerse. Para conocerlo hay que decidir, para cada
 máquina, si se detiene. La lista del 29 de noviembre de 2026 del proyecto colaborativo
-[bbchallenge](https://bbchallenge.org) tenía 515 máquinas pendientes; la del 25 de diciembre tiene 465, y las ocho
-máquinas de este reporte siguen en ella (comparadas en todas sus formas equivalentes). No existe un método general: es el problema
-de la parada. Cada máquina que falta suele esconder un problema de aritmética, a veces parecido al de Collatz.
+[bbchallenge](https://bbchallenge.org) tenía 515 máquinas pendientes; la del 25 de diciembre, 465, y la
+del 31 de diciembre, 436 ([busycoq](https://github.com/ccz181078/busycoq/tree/BB6), commit `7aac055`). De las ocho máquinas
+de este reporte siguen siete; salió la 8084, porque su alto ya está demostrado (comparadas en todas sus formas
+equivalentes). No existe un método general: es el problema de la parada. Cada máquina que falta suele esconder un
+problema de aritmética, a veces parecido al de Collatz.
 
 En la notación de las tablas, `1RB` significa: escribe 1, muévete a la derecha y pasa al estado B. `---` es el alto.
 
@@ -37,7 +40,8 @@ En la notación de las tablas, `1RB` significa: escribe 1, muévete a la derecha
 `1RB1LC_1LC1RD_1LA0LB_0RB1RE_1RF0RA_---0RC`. El otro equipo calculó que se detiene. Con un motor propio recorrimos las
 79,859,656,218,974 visitas hasta el alto y obtuvimos el mismo total:
 346,613,804,468,191,894,895,080,818,748,230,768,977,389 pasos. **El hallazgo es de ellos**; lo nuestro es la confirmación
-independiente. Detalle: [`README.md`](README.md).
+independiente. El 30 de diciembre su demostración en Coq/Rocq se aceptó en busycoq
+([PR 163](https://github.com/ccz181078/busycoq/pull/163)) y la máquina salió de la lista. Detalle: [`README.md`](README.md).
 
 ## 2. Máquina 151878: búsqueda del alto
 `1RB1RF_0LC0RF_1RD1LC_---0LE_0RC1LF_1RA0LE`. **Sigue sin decidir.** Sus cintas se resumen con dos números, B(x, y), y se
@@ -45,8 +49,8 @@ detiene si y solo si llega al centro exacto, y = 2x + 1.
 
 - *Demostrado:* que esa regla describe a la máquina para todo x, y (`se_detiene_iff`). El otro equipo ya tenía un teorema
   del mismo tipo para una descripción más fina de la máquina.
-- *Calculado:* 377,800,000,000,000 reglas desde la cinta vacía, sin alto; el otro equipo reporta 2*10^14. La búsqueda está
-  pausada y se puede retomar.
+- *Calculado:* 377,800,000,000,000 reglas desde la cinta vacía, sin alto; el otro equipo reporta 2*10^14 y anunció el 28 de
+  diciembre una búsqueda hasta 9*10^14, sin resultado publicado al 1 de enero. La nuestra está pausada.
 - *Inferencia:* de ahí a 2*10^15 reglas habría cerca de 17 % de probabilidad de encontrar el alto. Es una estimación.
 
 Detalle: [`tienda/README.md`](tienda/README.md).
@@ -61,6 +65,7 @@ desborda.
 - *Falta:* acotar lo que ocurre entre un desborde y el siguiente. Ahí aparece un problema del tipo de Collatz que no
   supimos resolver. Todo se reduce a qué filas escribe el motor en la cadena tras cada desborde, y eso depende de las
   cifras del contador derecho. **Cerrada el 26 de diciembre como avance parcial.**
+- *Después del cierre:* el otro equipo publicó una reducción que no necesita esa regla; ver la sección 6.
 
 Detalle: [`contadores/README.md`](contadores/README.md).
 
@@ -69,7 +74,8 @@ Para una familia de nueve máquinas se buscaba demostrar que "de toda cinta de c
 lo que probaría que no se detienen. *Demostrado:* en cuatro de ellas eso es **falso**; damos una cinta de ese tipo que se
 detiene en cada una (68, 224, 228 y 1310 pasos). No decide las máquinas, porque esas cintas están armadas a mano. Sirve para
 saber que la prueba tiene que usar algo de la corrida real. Que existían esos altos en una de las cuatro ya lo había
-calculado el otro equipo. Detalle: [`altos_de_etapa/README.md`](altos_de_etapa/README.md). Otro grupo de cintas, más
+calculado el otro equipo el 14 de diciembre, y el 25 publicó cintas concretas, también calculadas, para dos de ellas (61234 y
+66280; 288 y 294 pasos). Detalle: [`altos_de_etapa/README.md`](altos_de_etapa/README.md). Otro grupo de cintas, más
 cortas y halladas por separado para tres de esas máquinas, está en la [rama de etapas](https://github.com/Marrioairo/P-NP/tree/claude/determined-gauss-22ag57/experimentos/bb6/etapas).
 
 ## 5. Máquina 55410: una condición necesaria para detenerse
@@ -88,8 +94,21 @@ renombrados: M = `1RB0LE_1LC0RE_0RA0LD_1LA1RB_0LC0RF_0LC---`.
   izquierda lleva contadores binarios y olvidan sus cuentas. Un tercer intento, con ventanas prohibidas de hasta 10+10
   celdas, falló igual. Como dentro de una etapa ya está demostrado que no se detiene, P solo podría pasar en un cambio de
   etapa: no es un atajo. **Se cierra este camino.**
+- *Después del cierre:* el otro equipo publicó otra reducción para esta máquina; ver la sección 6.
 
 Detalle: [`evento_p/README.md`](evento_p/README.md) y la [carpeta `etapas` en su rama](https://github.com/Marrioairo/P-NP/tree/claude/determined-gauss-22ag57/experimentos/bb6/etapas).
+
+## 6. Lo que publicó después el otro equipo
+Entre el 24 y el 28 de diciembre (commit `9783741a` de su repositorio). **Es trabajo de ellos**; leímos los enunciados, no los
+volvimos a compilar.
+
+- **Un mismo esquema para seis de nuestras máquinas** (55410, contadores y las cuatro de etapas). Cada ronda de la corrida es
+  una sola regla sobre una palabra. En Lean: si un programa sobre dígitos y separadores nunca se atora, la máquina no se
+  detiene (`not_halts_of_program`), y si la máquina se detiene, el programa se atora (`stop_of_halts`). Falta demostrar que
+  nunca se atora.
+- Por eso lo que en las secciones 3 y 5 llamamos "falta" describe nuestro camino, no el más avanzado. Quien quiera seguir con
+  estas seis máquinas debería empezar por ese esquema.
+- Ninguna de las seis está decidida.
 
 ## Lo que no funcionó
 - Seguir la 151878 hasta 3.778*10^14 reglas no encontró el alto.
@@ -99,8 +118,8 @@ Detalle: [`evento_p/README.md`](evento_p/README.md) y la [carpeta `etapas` en su
 ## Límites
 - Ninguno de estos resultados ha sido revisado por alguien externo. Los de la 55410 se volvieron a compilar y se
   comprobaron con un programa aparte, pero dentro del mismo equipo.
-- Buscamos trabajo previo en el repositorio del otro equipo y en la wiki de bbchallenge; en el foro, solo para la 55410.
-  No revisamos Discord, así que "no lo encontramos" no significa "es nuevo".
+- Buscamos trabajo previo en el repositorio del otro equipo y en la wiki de bbchallenge; en el foro, para la 55410 y las
+  cuatro de etapas. No revisamos Discord, así que "no lo encontramos" no significa "es nuevo".
 - Las definiciones en Lean deben revisarse a mano: Lean comprueba la demostración, no que el enunciado sea el deseado.
 
 ## Comprobar

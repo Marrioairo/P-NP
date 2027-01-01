@@ -60,5 +60,10 @@ P no es un atajo. Dentro de una etapa el otro equipo ya demostró que la máquin
 solo podría ocurrir durante un cambio de etapa, que es justo la parte abierta (`StageChanges` en su `StageReduction.lean`).
 Demostrar que P no ocurre cuesta lo mismo que resolver los cambios de etapa. Aquí se cierra este camino.
 
+## Actualización (1 de enero de 2027)
+El otro equipo publicó entre el 25 y el 27 de diciembre (commit `9783741a`) una reducción en Lean para esta máquina que no usa
+el evento P: si un programa sobre dígitos y separadores nunca se atora, no se detiene (`not_halts_of_program`, `lean/Front.lean`). Falta
+demostrar que nunca se atora. Es trabajo de ellos y no lo recompilamos. Quien retome la máquina debería empezar por ahí.
+
 Crédito: el método de ventana y la forma de etapa son de fractal-geometry-explorer/busy-beaver-explorer; aquí se importan,
 no se copian. Trabajo de Carlos Mario Aguilar Castro (MAR), estudiante de Ingeniería en Ciberseguridad del TecNM, con ayuda de Claude. Nadie externo lo ha revisado.

@@ -68,7 +68,12 @@ Las tres se reducen a una pieza: qué filas escribe el motor en la cadena despu�
 Se cierra como avance parcial. Medido en los desbordes 20 a 398 (`motor/`): en 160 de 379 el motor se come un número
 entero de palabras del contador derecho y al resto le suma 0, 1 o 2; los demás no siguen una regla tan simple. Cuánto
 espacio se pierde depende de esas cifras, un problema de tipo Collatz con el que ya se toparon dos intentos anteriores.
-Detalle en `BITACORA.md`. Para retomarla habría que pasar a Lean la regla del motor.
+Detalle en `BITACORA.md`. Para retomarla por este camino habría que pasar a Lean la regla del motor.
+
+## Actualización (1 de enero de 2027)
+El otro equipo publicó entre el 25 y el 27 de diciembre (commit `9783741a`) una reducción en Lean para esta máquina que no usa
+la regla del motor: si un programa sobre dígitos y separadores nunca se atora, no se detiene (`not_halts_of_program`, `lean/Front.lean`). Falta
+demostrar que nunca se atora. Es trabajo de ellos y no lo recompilamos. Quien retome la máquina debería empezar por ahí.
 
 ## Comprobar
 ```bash
